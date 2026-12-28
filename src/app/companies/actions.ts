@@ -8,7 +8,7 @@ import { getLead, saveVote } from "@/lib/leads";
 
 const Vote = z.object({ id: z.string().min(1).max(200), vote: z.enum(["good", "bad", "none"]) });
 
-/** Saves "Good lead" or "Bad lead". Checks the private link again, because anyone can call an action. */
+/** Saves "Good lead" or "Bad lead". Checks the access again, because anyone can call an action. */
 export async function vote(form: FormData) {
   const parsed = Vote.safeParse({ id: form.get("id"), vote: form.get("vote") });
   if (!parsed.success || !(await canSeeCompanies())) return;

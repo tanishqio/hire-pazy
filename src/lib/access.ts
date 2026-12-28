@@ -22,7 +22,7 @@ export function isRightKey(given: string): boolean {
 export const ticket = (key: string) => digest(key).toString("hex");
 
 /**
- * Real company names are only for people with the private link.
+ * Real company names are only for people with the private link, unless the owner sets OPEN_LIST=yes.
  * With no key set, the hosted site shows samples and only your own computer shows the real list.
  */
 export function isAllowed(cookie: string | undefined, production = process.env.NODE_ENV === "production"): boolean {
@@ -31,4 +31,10 @@ export function isAllowed(cookie: string | undefined, production = process.env.N
   return cookie !== undefined && same(Buffer.from(cookie), Buffer.from(ticket(key)));
 }
 
-export const canSeeCompanies = async () => isAllowed((await cookies()).get(COOKIE)?.value);
+/** OPEN_LIST=yes shows the real list to everyone who has the address. It is off until the owner turns it on. */
+export const isListOpen = () => process.env.OPEN_LIST === "yes";
+
+export const hasPrivateLink = async () => isAllowed((await cookies()).get(COOKIE)?.value);
+
+/** The cookie is read first even when the list is open, so Next.js never saves the page at build time. */
+export const canSeeCompanies = async () => (await hasPrivateLink()) || isListOpen();

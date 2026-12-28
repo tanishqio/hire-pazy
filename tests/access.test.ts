@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { GET } from "@/app/open/route";
-import { isAllowed, ticket } from "@/lib/access";
+import { isAllowed, isListOpen, ticket } from "@/lib/access";
 
 const KEY = "a-long-secret-key-for-tests";
 const setKey = (value: string) => vi.stubEnv("ACCESS_KEY", value);
@@ -30,6 +30,18 @@ describe("the private link", () => {
   it("is open on your own computer when no key is set", () => {
     setKey("");
     expect(isAllowed(undefined, false)).toBe(true);
+  });
+
+  it("opens the list to everyone only when the owner writes yes", () => {
+    for (const value of ["", "no", "true", "1"]) {
+      vi.stubEnv("OPEN_LIST", value);
+      expect(isListOpen()).toBe(false);
+    }
+    vi.stubEnv("OPEN_LIST", "yes");
+    expect(isListOpen()).toBe(true);
+    // The private link, which also guards the AI reader, does not change.
+    setKey(KEY);
+    expect(isAllowed(undefined, true)).toBe(false);
   });
 
   it("sets a cookie without the key in it, and removes the key from the address", () => {
