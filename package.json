@@ -1,6 +1,6 @@
 {
   "name": "hire-pazy",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "description": "Paste a job post for vendor bill work and get Pazy's resume for that job.",
@@ -12,17 +12,22 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "score": "tsx scripts/score.ts",
-    "check:proof": "tsx scripts/check-proof.ts"
+    "check:proof": "tsx scripts/check-proof.ts",
+    "find": "tsx scripts/find-jobs.ts",
+    "import": "tsx scripts/import-companies.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
+    "@electric-sql/pglite": "^0.6.4",
     "next": "^16.5.3",
+    "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",

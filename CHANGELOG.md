@@ -1,5 +1,17 @@
 # Changelog
 
+## Version 2 (v2.0.0), 29 Dec 2026
+
+From one post at a time to a list of companies.
+
+- `npm run find`: a job finder with strict cleaning. In a test on 300 jobs from 30 days it kept 31 companies
+- `/companies`: every company with its score, and a page with its resume
+- `npm run import`: load a list checked by hand
+- A private link. Without it, visitors see 12 made-up companies
+- The database runs inside the site on your computer, and on any Postgres when hosted
+- The AI reader now needs the private link too
+- Safer headers, so the private link cannot leak to other sites
+
 ## Version 1 (v1.0.0), 29 Dec 2026
 
 The smallest useful version: paste one job post, get one resume.

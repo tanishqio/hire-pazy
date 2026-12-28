@@ -12,7 +12,7 @@ Each duty in the post gets a **Yes**, **Partly** or **No**. Every Yes links to t
 | Version | What it adds | See it |
 |---|---|---|
 | **1** | Paste one job post, get one plain resume and a PDF | `git checkout v1.0.0` |
-| 2 | Finds the companies hiring for this work | next |
+| **2** | Finds companies hiring for this work, keeps them in a list, opens with a private link | `git checkout v2.0.0` |
 | 3 | Colourful A4 resume, best companies first, feedback | later |
 
 What changed in each one: [CHANGELOG.md](CHANGELOG.md)
@@ -42,6 +42,24 @@ npm run dev        # http://localhost:3000
 | `npm run score` | Compares the matcher with 311 duties marked by reading |
 | `npm run check:proof` | Opens every proof link and checks the quoted words are still there |
 
+## The company list
+
+**On your own computer** there is nothing to set up. The data is kept in `.data/`, and `/companies` shows it.
+
+```bash
+npm run find                     # look for new jobs from the last 14 days
+npm run find -- --days 30 --dry  # look at 30 days, save nothing
+npm run import                   # load your own list from data/private/companies.json
+```
+
+Stop the website before you run these. Only one program can use the local data at a time.
+
+The finder asks the open API of [freehire.me](https://freehire.me). It drops agencies, outsourcing firms, jobs outside India, posts with no sign of Indian bills, and companies already named as Pazy customers. The API is free for personal use. A product needs their paid plan.
+
+**Real company names are never in this repository.** `data/private/` and `.data/` are ignored by git. Visitors without the private link see 12 made-up companies.
+
+**To put it online:** set `DATABASE_URL` (any Postgres) and `ACCESS_KEY` (16 characters or more). Then share `https://your-site/open?key=YOUR_KEY`. If the key is missing, the site stays closed and shows samples only. See `.env.example`.
+
 ## How good is it?
 
 140 duties from 9 real job posts were marked first. Then the matcher ran on them once.
@@ -60,6 +78,9 @@ The marks are a first pass and still need a check by someone who does this work.
 2. `src/lib/matcher.ts` compares each duty with `src/lib/pazy.ts`, the skill sheet.
 3. `src/lib/resume.ts` adds up the score. A Yes counts 1, a Partly counts half.
 
-The site is plain Next.js and TypeScript. It needs no database and no key in version 1.
+4. `src/lib/finder.ts` cleans the jobs that `npm run find` brings in.
+5. `src/lib/company-data.ts` is the only door to company names, and it checks the private link first.
 
-**Optional AI reader.** Set `ANTHROPIC_API_KEY` and an AI model lists the duties in messy posts. It never decides Yes or No, and every duty it returns must be in the post word for word. It has only been tested with stand-in replies so far. The default model needs 30-day data retention on your account.
+The site is plain Next.js, TypeScript and Postgres SQL. On your own computer the database runs inside the site, so there is nothing to install.
+
+**Optional AI reader.** Set `ANTHROPIC_API_KEY` and an AI model lists the duties in messy posts. It never decides Yes or No, and every duty it returns must be in the post word for word. Only people with the private link can use it. It has only been tested with stand-in replies so far. The default model needs 30-day data retention on your account.
