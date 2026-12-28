@@ -27,6 +27,11 @@ const SCHEMA = [
     updated_at timestamptz not null default now()
   )`,
   "create index if not exists leads_company_key on leads (company_key)",
+  `create table if not exists votes (
+    lead_id text primary key references leads (id) on delete cascade,
+    good boolean not null,
+    voted_at timestamptz not null default now()
+  )`,
 ];
 
 async function setUp(db: Db): Promise<Db> {
