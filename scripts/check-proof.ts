@@ -4,6 +4,7 @@
  */
 import { applicant } from "../src/lib/applicant";
 import { pazy } from "../src/lib/pazy";
+import { resumeProofs } from "../src/lib/pazy-facts";
 
 const squash = (text: string) =>
   text
@@ -34,20 +35,21 @@ function read(url: string): Promise<string> {
 
 let bad = 0;
 let good = 0;
-for (const candidate of [pazy, applicant]) {
-  for (const skill of candidate.skills) {
-    if (!skill.proof) continue;
-    try {
-      const found = (await read(skill.proof.url)).includes(squash(skill.proof.quote));
-      if (found) good += 1;
-      else {
-        bad += 1;
-        console.log(`MISSING  ${candidate.name} / ${skill.id}: "${skill.proof.quote}" on ${skill.proof.url}`);
-      }
-    } catch (error) {
+const proofs = [
+  ...[pazy, applicant].flatMap((candidate) => candidate.skills.map((skill) => ({ id: `${candidate.name} / ${skill.id}`, proof: skill.proof }))),
+  ...resumeProofs.map(({ id, proof }) => ({ id: `Resume / ${id}`, proof })),
+];
+for (const { id, proof } of proofs) {
+  if (!proof) continue;
+  try {
+    if ((await read(proof.url)).includes(squash(proof.quote))) good += 1;
+    else {
       bad += 1;
-      console.log(`NO PAGE  ${candidate.name} / ${skill.id}: ${skill.proof.url} (${error instanceof Error ? error.message : error})`);
+      console.log(`MISSING  ${id}: "${proof.quote}" on ${proof.url}`);
     }
+  } catch (error) {
+    bad += 1;
+    console.log(`NO PAGE  ${id}: ${proof.url} (${error instanceof Error ? error.message : error})`);
   }
 }
 console.log(`${good} quotes found, ${bad} to fix.`);
