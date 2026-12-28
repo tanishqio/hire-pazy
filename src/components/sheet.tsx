@@ -3,13 +3,18 @@ import type { Column } from "@/lib/areas";
 import { contacts } from "@/lib/pazy-facts";
 import type { Verdict } from "@/lib/types";
 
+const BOOK = { text: "Book a call", url: "https://www.pazy.io/bookdemo" };
+
 /** The building blocks of the colourful A4 resume. */
-export function Sheet({ title, side, children }: { title: string; side: string; children: ReactNode }) {
+export function Sheet({ title, side, button = BOOK, children }: { title: string; side?: string; button?: { text: string; url: string }; children: ReactNode }) {
   return (
     <article className="sheet">
       <header className="sheet-head">
         <h2>{title}</h2>
-        <p>{side}</p>
+        {side && <p>{side}</p>}
+        <a className="call" href={button.url} {...(button.url.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>
+          {`${button.text}\u00a0↗`}
+        </a>
       </header>
       {children}
     </article>
@@ -46,12 +51,13 @@ export function Proof({ url, children }: { url: string; children: ReactNode }) {
 const ORDER: Verdict[] = ["no", "partly", "yes"];
 const WORD: Record<Verdict, string> = { yes: "Yes", partly: "Partly", no: "No" };
 
-export function Legend() {
+export function Legend({ counts }: { counts?: Record<Verdict, number> }) {
   return (
     <ul className="legend">
       {[...ORDER].reverse().map((verdict) => (
         <li key={verdict}>
           <i className={`fill-${verdict}`} />
+          {counts && `${counts[verdict]} `}
           {WORD[verdict]}
         </li>
       ))}
