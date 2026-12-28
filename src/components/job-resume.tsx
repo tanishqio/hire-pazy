@@ -1,7 +1,9 @@
 import { columns } from "@/lib/areas";
-import { facts, reasons } from "@/lib/pazy-facts";
+import { facts, reasons, whiteGoldHours } from "@/lib/pazy-facts";
 import type { Resume } from "@/lib/resume";
+import { steps, stepsAsked } from "@/lib/steps";
 import type { Duty, Verdict } from "@/lib/types";
+import { BillPath, Ring, TwoBars } from "./charts";
 import { reason } from "./resume-page";
 import { Big, BlockColumns, ContactTile, Legend, Proof, Sheet, Tile } from "./sheet";
 import { VerdictTag } from "./verdict";
@@ -24,7 +26,7 @@ function rowHeight(duty: Duty, roomy = false) {
 const height = (duties: Duty[], roomy = false) => duties.reduce((sum, duty) => sum + rowHeight(duty, roomy), 0);
 
 /** Room for duties in millimetres. The contact box always sits on the last page. */
-const ROOM = { roomyPage: 66, pageWithPromise: 74, onlyPage: 86, firstPage: 130, nextPage: 193 };
+const ROOM = { allPromises: 66, roomyPage: 82, pageWithPromise: 82, onlyPage: 94, firstPage: 120, nextPage: 208 };
 
 /** Splits the duties over A4 pages. A short post fits on one page together with the contact box. */
 export function intoPages(duties: Duty[]): Duty[][] {
@@ -69,22 +71,30 @@ export function JobResume({ resume }: { resume: Resume }) {
   const duties = [...match.duties].sort((a, b) => RANK[a.verdict] - RANK[b.verdict]);
   const [first = [], ...rest] = intoPages(duties);
   const connected = tools.find((tool) => tool.listed);
-  const side = post.company ? `Resume for ${short(post.company, 34)}` : "Resume 2026";
+  const side = post.company ? `Resume for ${short(post.company, 34)}` : undefined;
   const onePage = rest.length === 0;
-  // A short post leaves room for bigger rows and all three reasons.
+  const asked = stepsAsked(match.duties);
+  // A short post leaves room for bigger rows, and a very short one for all three reasons.
   const roomy = onePage && height(first, true) <= ROOM.roomyPage;
-  const promises = roomy ? reasons : onePage && height(first) <= ROOM.pageWithPromise ? reasons.slice(0, 1) : [];
+  const promises = roomy && height(first, true) <= ROOM.allPromises ? reasons : roomy || (onePage && height(first) <= ROOM.pageWithPromise) ? reasons.slice(0, 1) : [];
 
   return (
     <>
       <Sheet title="Pazy" side={side}>
         <div className="sheet-top sheet-top-job">
           <Tile colour="dark" className="lead-tile">
-            <p className="kicker">Applying for {short(post.title, 60)}</p>
-            <p className="headline">{match.score}%</p>
-            <p className="under-headline">match with this job</p>
-            <Legend />
-            <BlockColumns data={columns(match.duties)} />
+            <div className="match-top">
+              <Ring value={match.score} size="33mm" label={`${match.score}% match with this job`}>
+                <b>{match.score}%</b>
+                match
+              </Ring>
+              <div>
+                <p className="kicker">Applying for</p>
+                <p className="job-title">{short(post.title, 60)}</p>
+              </div>
+            </div>
+            <Legend counts={match.counts} />
+            <BlockColumns data={columns(match.duties)} rows={2} />
             <p className="chart-note">Each block is one duty from your post.</p>
           </Tile>
           <div className="stack">
@@ -106,12 +116,17 @@ export function JobResume({ resume }: { resume: Resume }) {
                 )}
               </Tile>
             </div>
-            <Tile colour="cream">
+            <Tile colour="cream" className="with-chart">
               <Big value={facts.hours.value} label={facts.hours.label} url={facts.hours.proof.url} />
+              <TwoBars {...whiteGoldHours} unit="h" label={`About ${whiteGoldHours.before} hours a month before, about ${whiteGoldHours.after} after`} />
             </Tile>
           </div>
         </div>
-        <Tile colour="dark" className={`duties-tile ${roomy ? "roomy" : ""}`}>
+        <Tile colour="dark" className="path-tile path-small">
+          <h3>{asked.size > 1 ? `Your post asks for ${asked.size} of my 7 steps with a bill` : "My 7 steps with every bill"}</h3>
+          <BillPath steps={steps} asked={asked.size > 1 ? asked : new Set(steps.map((step) => step.id))} />
+        </Tile>
+        <Tile colour="dark" className={`duties-tile ${onePage ? "fill" : ""} ${roomy ? "roomy" : ""}`}>
           <h3>Your post, line by line</h3>
           <DutyRows duties={first} />
           {!onePage && <p className="chart-note">More on the next page.</p>}
@@ -156,7 +171,7 @@ function OtherResume({ resume }: { resume: Resume }) {
     );
   }
   return (
-    <Sheet title="Pazy" side={`Applied for ${short(post.title, 40)}`}>
+    <Sheet title="Pazy" side={`Applied for ${short(post.title, 40)}`} button={{ text: "Email Tanishq", url: "mailto:bhakartanishq@gmail.com" }}>
       <div className="sheet-top">
         <Tile colour="dark" className="lead-tile">
           <p className="kicker">
@@ -191,7 +206,7 @@ function OtherResume({ resume }: { resume: Resume }) {
           </Tile>
         </div>
       </div>
-      <Tile colour="dark" className="duties-tile roomy">
+      <Tile colour="dark" className="duties-tile fill roomy">
         <h3>Your intern post, line by line</h3>
         <DutyRows duties={other.duties} />
       </Tile>

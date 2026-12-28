@@ -2,8 +2,10 @@ import marked from "../../data/marked-duties.json";
 import { columns } from "@/lib/areas";
 import { matchDuty } from "@/lib/matcher";
 import { pazy } from "@/lib/pazy";
-import { certificates, experience, facts, reasons, tools, whiteGoldHours } from "@/lib/pazy-facts";
+import { certificates, changes, facts, reasons, tools } from "@/lib/pazy-facts";
+import { steps } from "@/lib/steps";
 import type { Verdict } from "@/lib/types";
+import { BillPath, Changes, DayBlocks, Dots, Ring } from "./charts";
 import { Big, ContactTile, Legend, Proof, ShareColumns, Sheet, Tile } from "./sheet";
 
 // The verdicts here are the ones marked by reading, not the matcher's own answers.
@@ -13,7 +15,7 @@ const helped = duties.filter((duty) => duty.verdict !== "no").length;
 /** Pazy's general resume: one A4 page, not written for any company. */
 export function PazyResume() {
   return (
-    <Sheet title="Pazy" side="Resume 2026">
+    <Sheet title="Pazy">
       <div className="sheet-top">
         <Tile colour="dark" className="lead-tile">
           <p className="kicker">I want to work on your</p>
@@ -22,32 +24,29 @@ export function PazyResume() {
           <Legend />
           <ShareColumns data={columns(duties, 7)} />
           <p className="chart-note">
-            {duties.length} duties from real job posts. I can do or help with {helped}.
+            I can do or help with <b>{helped}</b> of <b>{duties.length}</b> duties from real job posts.
           </p>
         </Tile>
         <div className="stack">
-          <Tile colour="blue">
+          <Tile colour="blue" className="with-chart">
             <Big value={facts.credit.value} label={facts.credit.label} url={facts.credit.proof.url} />
+            <Dots count={200} note="1 dot = ₹1 crore" />
           </Tile>
           <Tile colour="lime" className="with-chart">
-            <Big value={facts.hours.value} label={facts.hours.label} url={facts.hours.proof.url} />
-            <div className="before-after" role="img" aria-label={`About ${whiteGoldHours.before} hours a month before, about ${whiteGoldHours.after} after`}>
-              <span style={{ height: "100%" }}>
-                <b>{whiteGoldHours.before} h</b>
-                <i>before</i>
-              </span>
-              <span className="after" style={{ height: `${(whiteGoldHours.after / whiteGoldHours.before) * 100}%` }}>
-                <b>{whiteGoldHours.after} h</b>
-                <i>after</i>
-              </span>
-            </div>
+            <Big value={facts.typing.value} label={facts.typing.label} url={facts.typing.proof.url} />
+            <DayBlocks from={3} to={4} />
           </Tile>
           <div className="pair">
-            <Tile colour="red">
+            <Tile colour="red" className="with-chart">
               <Big value={facts.closing.value} label={facts.closing.label} url={facts.closing.proof.url} />
+              <div className="mini-bars" aria-hidden="true">
+                <i style={{ height: "100%" }} />
+                <i style={{ height: "25%" }} />
+              </div>
             </Tile>
-            <Tile colour="mint">
-              <Big value={facts.nps.value} label={facts.nps.label} url={facts.nps.proof.url} />
+            <Tile colour="mint" className="with-chart">
+              <Big value={facts.nps.value} label="customer score, NPS" url={facts.nps.proof.url} />
+              <Ring value={94} size="11mm" thick={19} label="94 of 100" />
             </Tile>
           </div>
           <Tile colour="cream" className="with-chart">
@@ -56,20 +55,25 @@ export function PazyResume() {
           </Tile>
         </div>
       </div>
-      <div className="sheet-middle">
-        <Tile colour="dark" className="list-tile">
-          <h3>Work experience</h3>
-          <dl>
-            {experience.map((job) => (
-              <div key={job.value}>
-                <dt>{job.value}</dt>
-                <dd>
-                  <Proof url={job.proof.url}>{job.label}</Proof>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Tile>
+      <Tile colour="dark" className="path-tile">
+        <h3>One bill, from start to end</h3>
+        <ul className="legend">
+          <li>
+            <i className="fill-yes" />I do it
+          </li>
+          <li>
+            <i className="fill-partly" />
+            You decide
+          </li>
+        </ul>
+        <BillPath steps={steps} />
+      </Tile>
+      <Tile colour="dark" className="changes-tile">
+        <h3>Work experience</h3>
+        <p className="chart-note">Before in grey, after in colour. &quot;Weeks&quot; is drawn as two weeks, and a day as 8 hours.</p>
+        <Changes data={changes} />
+      </Tile>
+      <div className="sheet-low">
         <Tile colour="coral" className="why-tile">
           <h3>Why hire me</h3>
           <ul>
@@ -81,21 +85,28 @@ export function PazyResume() {
             ))}
           </ul>
         </Tile>
-      </div>
-      <div className="sheet-low">
-        <Tile colour="mint" className="chips">
-          <h3>Software I connect to</h3>
-          <p>{tools.names.join(", ")}</p>
-          <Proof url={tools.proof.url}>See the list</Proof>
+        <Tile colour="mint" className="pills">
+          <h3>
+            <Proof url={tools.proof.url}>Software I connect to</Proof>
+          </h3>
+          <ul>
+            {tools.names.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
         </Tile>
-        <Tile colour="cream" className="chips">
-          <h3>Certificates</h3>
-          <p>{certificates.names.join(", ")}</p>
-          <Proof url={certificates.proof.url}>See them</Proof>
-        </Tile>
-        <Tile colour="dark" className="chips">
-          <h3>What I leave to a person</h3>
-          <p>Bank reconciliation, month-end closing, tax returns, payroll and customer bills.</p>
+        <Tile colour="cream" className="pills">
+          <h3>
+            <Proof url={certificates.proof.url}>Certificates</Proof>
+          </h3>
+          <ul>
+            {certificates.names.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+          <p>
+            <b>I leave to a person:</b> bank reconciliation, month-end closing, tax returns, payroll and customer bills.
+          </p>
         </Tile>
       </div>
       <ContactTile />
