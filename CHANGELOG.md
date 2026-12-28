@@ -5,7 +5,7 @@
 A resume people want to open, and a list that learns what works.
 
 - A colourful A4 resume with charts: a general one for Pazy, and one for each job
-- Every number on it is a claim from Pazy's site, with a link. `npm run check:proof` now checks 50 quotes
+- Every number on it is a claim from Pazy's site, with a link. `npm run check:proof` now checks 49 quotes
 - Contact links for Pazy: website, call, phone, LinkedIn, X, the founders and a podcast
 - Companies are ranked, and each one shows why
 - "Good lead" and "Bad lead" buttons, with the share of good leads on top
