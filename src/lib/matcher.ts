@@ -25,7 +25,8 @@ export function matchDuty(text: string, candidate: Candidate): Duty {
   else if (gaps.length === 0 && skills.every(isFull)) verdict = "yes";
 
   // Show the strongest skills first, so the reason on screen is the best one.
-  const ordered = [...skills].sort((a, b) => Number(isFull(b)) - Number(isFull(a)));
+  const rank = (skill: Skill) => (isFull(skill) ? 2 : 0) + (skill.broad ? 0 : 1);
+  const ordered = [...skills].sort((a, b) => rank(b) - rank(a));
   return {
     text,
     verdict,

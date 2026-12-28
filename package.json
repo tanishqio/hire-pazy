@@ -1,6 +1,6 @@
 {
   "name": "hire-pazy",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
   "description": "Paste a job post for vendor bill work and get Pazy's resume for that job.",

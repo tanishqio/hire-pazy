@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JobResume } from "@/components/job-resume";
 import { ResumePage } from "@/components/resume-page";
+import { ResumeView } from "@/components/resume-view";
 import { company } from "@/lib/company-data";
 import { resumeForLead } from "@/lib/leads";
 
@@ -12,6 +14,7 @@ const isWeb = (url: string | null): url is string => url !== null && /^https?:\/
 export default async function CompanyPage({ params }: { params: Promise<{ id: string }> }) {
   const lead = await company((await params).id);
   if (!lead) notFound();
+  const resume = resumeForLead(lead);
   return (
     <main className="page">
       <div className="about-company no-print">
@@ -35,7 +38,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ id: st
         )}
         {!lead.post && lead.source !== "sample" && <p className="note">The full post could not be saved, so this uses a short list of its duties.</p>}
       </div>
-      <ResumePage resume={resumeForLead(lead)} />
+      <ResumeView colour={<JobResume resume={resume} />} plain={<ResumePage resume={resume} />} />
     </main>
   );
 }

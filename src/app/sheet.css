@@ -1,0 +1,106 @@
+/* The colourful A4 resume. Sizes are in mm and pt, so the screen and the paper look the same. */
+.sheet {
+  display: flex; flex-direction: column; gap: 3mm;
+  width: 210mm; min-height: 297mm; margin: 0 auto 8mm; padding: 8mm;
+  background: var(--back); color: var(--text); outline: 1px solid var(--edge);
+  font-size: 9pt; line-height: 1.35;
+  print-color-adjust: exact; -webkit-print-color-adjust: exact;
+}
+.sheet h2, .sheet h3, .sheet p, .sheet ul, .sheet dl, .sheet dd { margin: 0; padding: 0; list-style: none; }
+.sheet-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm; padding: 0 1mm 1mm; }
+.sheet-head h2 { font-size: 32pt; font-weight: 800; line-height: 1; letter-spacing: -0.055em; }
+.sheet-head p { color: var(--soft); font-size: 14pt; font-weight: 700; letter-spacing: -0.03em; text-align: right; }
+
+.sheet .tile { padding: 4mm 5mm; border-radius: 4mm; }
+.sheet h3 { font-size: 12pt; font-weight: 800; letter-spacing: -0.03em; }
+.sheet .big strong { font-size: 27pt; }
+.sheet .big > span { margin-top: 1mm; font-size: 9.5pt; }
+
+/* Top: one tall tile and a stack of small ones */
+.sheet-top { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; height: 116mm; }
+.sheet-top-job { height: 104mm; }
+.stack { display: grid; grid-auto-rows: 1fr; gap: 3mm; min-height: 0; }
+.stack > .tile, .pair > .tile { display: flex; align-items: center; }
+.stack > .with-chart { justify-content: space-between; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+.sheet .pair .big strong { font-size: 24pt; }
+.sheet .pair .big > span { font-size: 8.5pt; }
+.lead-tile { display: flex; flex-direction: column; min-height: 0; }
+.kicker { color: var(--soft); font-size: 11pt; font-weight: 700; letter-spacing: -0.02em; }
+.headline { color: var(--coral); font-size: 42pt; font-weight: 800; line-height: 1.05; letter-spacing: -0.06em; white-space: nowrap; }
+.under-headline { font-size: 11pt; font-weight: 700; letter-spacing: -0.02em; }
+.sheet .legend { display: flex; gap: 5mm; margin: 3mm 0 2mm; color: var(--soft); font-size: 9pt; font-weight: 700; }
+.legend i { display: inline-block; width: 2.6mm; height: 2.6mm; margin-right: 1.4mm; border-radius: 0.8mm; vertical-align: -0.2mm; }
+.sheet .columns { display: flex; flex: 1; gap: 1.6mm; min-height: 0; }
+.columns li { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.column { display: flex; flex: 1; flex-direction: column; gap: 0.8mm; min-height: 0; }
+.column span { display: grid; flex-basis: 0; place-items: center; min-height: 1mm; border-radius: 1mm; font-size: 8.5pt; font-weight: 800; }
+.blocks { justify-content: flex-end; }
+.blocks span { flex: none; }
+.columns b { margin-top: 1.4mm; color: var(--soft); font-size: 7.2pt; letter-spacing: -0.02em; line-height: 1.15; text-align: center; }
+.long-names b { min-height: 9mm; }
+.sheet .chart-note { margin-top: 2mm; color: var(--soft); font-size: 8pt; }
+
+.before-after { display: flex; align-items: flex-end; gap: 1mm; height: 17mm; }
+.before-after span { display: flex; flex-direction: column; justify-content: space-between; width: 13mm; padding: 1mm; border-radius: 1mm 1mm 0 0; background: #33391a; color: #fff; font-size: 7.4pt; line-height: 1.1; text-align: center; }
+.before-after i { font-style: normal; font-size: 6.6pt; }
+.before-after .after { background: #3b14a8; }
+.skill-grid { display: grid; grid-template-columns: repeat(9, 3.1mm); gap: 0.7mm; }
+.skill-grid i { height: 3.1mm; border-radius: 0.7mm; }
+.square-full { background: #d9480f; }
+.square-part { background: #ffb877; }
+.square-none { background: #e6dccb; }
+
+/* Middle and low rows */
+.sheet-middle { display: grid; grid-template-columns: 1.55fr 1fr; gap: 3mm; flex: 1; }
+.sheet .list-tile dl { display: flex; flex-direction: column; justify-content: space-between; height: calc(100% - 7mm); padding-top: 2mm; }
+.list-tile dl div { display: grid; grid-template-columns: 38mm 1fr; align-items: center; gap: 3mm; padding: 1.6mm 0; border-top: 1px solid var(--edge); }
+.list-tile dt { color: var(--lime); font-size: 14pt; font-weight: 800; letter-spacing: -0.045em; white-space: nowrap; }
+.list-tile div:nth-child(2) dt { color: var(--mint); }
+.list-tile div:nth-child(3) dt { color: var(--coral); }
+.list-tile div:nth-child(4) dt { color: #9db0ff; }
+.list-tile dd { font-size: 9.5pt; font-weight: 600; }
+.sheet .why-tile ul { display: flex; flex-direction: column; justify-content: space-around; height: calc(100% - 6mm); }
+.why-tile b { display: block; font-size: 11pt; letter-spacing: -0.02em; }
+.sheet-low { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+.chips p { margin: 1.4mm 0 1mm; font-weight: 600; }
+.sheet .contact-tile ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8mm 4mm; margin-top: 2mm; }
+.contact-tile li span { display: block; color: var(--soft); font-size: 7.6pt; line-height: 1.2; }
+.contact-tile li a { font-weight: 700; }
+.sheet .by-line { margin-top: 2.4mm; color: var(--soft); font-size: 7pt; }
+
+/* Duties of one job */
+.duties-tile { flex: 1; }
+.sheet .duty-rows { margin-top: 1.5mm; }
+.duty-rows li { display: grid; grid-template-columns: 14mm 1fr 1fr 29mm; gap: 3mm; padding: 1.4mm 0; border-top: 1px solid var(--edge); font-size: 7.8pt; line-height: 1.3; }
+.duty-rows b { font-weight: 700; }
+.duty-rows > li > span { color: #d3d5dd; }
+.duty-rows > li > .verdict-yes { color: var(--coral); }
+.duty-rows > li > .verdict-partly { color: var(--text); }
+.duty-rows > li > .verdict-no { color: #a9adba; }
+.row-proof { text-align: right; }
+.sheet .promise { display: flex; gap: 6mm; padding-block: 2.8mm; }
+.promise p { flex: 1; }
+.roomy .duty-rows li { padding: 2mm 0; font-size: 8.8pt; }
+.talk { margin-top: auto; }
+.arrow { font-style: normal; }
+.sheet .talk p { display: flex; flex-wrap: wrap; gap: 1mm 8mm; margin-top: 1mm; font-size: 11pt; font-weight: 700; }
+
+@media screen and (max-width: 840px) {
+  .sheets .sheet { width: 100%; min-height: 0; padding: 14px 0; outline: 0; }
+  .sheets .sheet-top { grid-template-columns: 1fr; height: auto; }
+  .sheets .lead-tile { height: 118mm; }
+  .sheets .sheet-middle, .sheets .sheet-low { grid-template-columns: 1fr; }
+  .sheets .stack { grid-auto-rows: auto; }
+  .sheets .contact-tile ul { grid-template-columns: 1fr 1fr; }
+  .sheets .duty-rows li { grid-template-columns: 15mm 1fr; gap: 1mm 3mm; }
+  .sheets .duty-rows li > :nth-child(n + 3) { grid-column: 2; text-align: left; }
+  .sheets .list-tile dl { gap: 1mm; }
+  .sheets .why-tile ul { gap: 3mm; margin-top: 2mm; }
+}
+
+@page colour { size: A4; margin: 0; }
+@media print {
+  .sheet { page: colour; width: 210mm; height: 297mm; margin: 0; outline: 0; break-after: page; overflow: hidden; }
+  .sheet:last-child { break-after: auto; }
+}

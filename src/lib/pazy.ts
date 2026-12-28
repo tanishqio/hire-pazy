@@ -40,6 +40,7 @@ export const pazy: Candidate = {
       name: "Enter and code bills",
       says: "I read each bill and fill in the ledger, cost centre, TDS and GST.",
       level: "yes",
+      broad: true,
       proof: {
         url: `${site}/intelligence`,
         quote: "fills the ledger, cost centre, TDS and GST the way your team booked that vendor last time",
@@ -115,6 +116,7 @@ export const pazy: Candidate = {
       name: "Chase approvals",
       says: "I send each bill to the right approver and remind them.",
       level: "yes",
+      broad: true,
       proof: {
         url: `${site}/accounts-payable`,
         quote: "Set up hierarchical approval chains based on amount thresholds, departments, or vendors.",
@@ -142,6 +144,7 @@ export const pazy: Candidate = {
       name: "Run the payables cycle",
       says: "I run the path from bill to approval to payment in one place.",
       level: "yes",
+      broad: true,
       proof: {
         url: `${site}/accounts-payable`,
         quote: "Simplify & automate end-to-end invoicing with real-time control, automated approvals, and audit trails",
@@ -168,6 +171,7 @@ export const pazy: Candidate = {
       name: "Pay vendors",
       says: "I pay one vendor or hundreds from your own bank account, after you approve.",
       level: "yes",
+      broad: true,
       proof: {
         url: `${site}/connected-banking`,
         quote: "Execute payments with a click",
@@ -225,6 +229,7 @@ export const pazy: Candidate = {
       name: "Keep vendor records",
       says: "I keep each vendor's bills, payments, bank details and papers in one profile.",
       level: "yes",
+      broad: true,
       proof: {
         url: `${site}/vendor-management`,
         quote: "View every invoice, payment, and interaction with a vendor in one place.",
@@ -344,6 +349,7 @@ export const pazy: Candidate = {
       name: "Make payables reports",
       says: "I send the ageing report on Mondays and the MIS to your CFO on the 1st.",
       level: "yes",
+      broad: true,
       proof: {
         url: `${site}/intelligence`,
         quote: "Payables ageing on Mondays, the MIS to the CFO on the 1st, a payments summary on Fridays.",
@@ -428,7 +434,7 @@ export const pazy: Candidate = {
     { id: "accruals", area: "books", name: "Accruals and provisions", match: [/\baccru\w*|\bprovisions?\b|\bprepaid (expenses?|tracker|schedule)\b|\bamorti[sz]\w*|\bdepreciat\w*|\bfixed assets?\b/i] },
     { id: "ledger", area: "books", name: "General ledger and journals", match: [/\bjournal\w*|\bGR\/?IR\b|\bgeneral ledger\b|\bGL\b(?! cod)|\bbook ?keep\w*|\bbooks of accounts?\b|\bmaintain books\b|\bledger scrutiny\b|\b(day[- ]to[- ]day|daily) (\w+ )?(accounting|accounts(?! payable)|transactions|entries)\b|\baccounting (\w+ )?(entries|transactions|records|activities)\b|\bbanking entries\b|\b(financial|other) (records?|data|transactions?)\b|\bbalance sheets?\b/i] },
     { id: "statements", area: "books", name: "Financial statements", match: [/\bfinancial (statements?|reports?|reporting|closing)\b|\bP ?& ?L\b|\bprofit (and|&) loss\b|\btrial balance\b|\bfinali[sz]\w*/i] },
-    { id: "returns", area: "tax", name: "Filing tax returns", match: [/\b(returns?|assessments?|notices?)\b|\bstatutory\b(?![^.]*\baudits?\b)|\bcompanies act\b/i, /\bfil(e|ing|ings)\b[^.]*\b(GST|TDS|tax|statutory)\b|\b(GST|TDS|tax|statutory)\b[^.]*\bfil(e|ing|ings)\b/i, /\bGSTR?[- ]?(1|3B|9C?)\b|\b2[46]Q\b/i] },
+    { id: "returns", area: "tax", name: "Tax returns and compliance", match: [/\b(returns?|assessments?|notices?)\b|\bstatutory\b(?![^.]*\baudits?\b)|\bcompanies act\b/i, /\bfil(e|ing|ings)\b[^.]*\b(GST|TDS|tax|statutory)\b|\b(GST|TDS|tax|statutory)\b[^.]*\bfil(e|ing|ings)\b/i, /\bGSTR?[- ]?(1|3B|9C?)\b|\b2[46]Q\b/i] },
     { id: "receivables", area: "books", name: "Money coming in", match: [/\breceivables?\b|\bAR\b|\bcollections?\b|\bdebtors?\b|\bdoubtful\b|\b(customers?|clients?|sales)\b[^.]*\b(invoic\w*|bill\w*|payments?|accounts?|reconcil\w*|ledgers?|entr\w*|settlements?)\b|\bsales\b(?! tax)|\bcustomers?\b|\b(issu|rais|generat)\w*\b[^.]*\b(invoices?|bills?)\b|\b(before|timely|ensure) (billing|invoicing)\b|\bbilling (records?|for)\b|\be-?[ -]?(way bills?|invoic\w*)|\breconcil\w* [^.]*\bsales\b/i] },
     { id: "payroll", area: "people", name: "Payroll", match: [/\bpayroll\b|\battendance\b|\bovertime\b|\bleave records?\b|\bsalar(y|ies)\b|\bPF\b|\bESIC?\b|\bfull (and|&) final\b/i] },
     { id: "stock", area: "books", name: "Stock and stores", match: [/\binventor\w*|\bstocks?\b|\bwarehouses?\b|\bmaterial (delivery|movement|consumption)\b/i] },

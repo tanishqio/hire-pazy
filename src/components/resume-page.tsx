@@ -1,6 +1,5 @@
 import { FEW_DUTIES, type Resume } from "@/lib/resume";
 import type { Duty } from "@/lib/types";
-import { PrintButton } from "./print-button";
 import { VerdictTag } from "./verdict";
 
 const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
@@ -103,7 +102,6 @@ export function ResumePage({ resume }: { resume: Resume }) {
       <p className="small">
         Written from Pazy&apos;s public pages. Score: yes counts 1, partly counts half. Duties were sorted by {resume.readBy === "ai" ? "AI and rules" : "rules"}, so please check them.
       </p>
-      <PrintButton />
     </article>
   );
 }

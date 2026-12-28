@@ -53,7 +53,7 @@ function toLines(text: string): string[] {
 }
 
 /** Sentences that praise the role instead of listing work. */
-const INTRO = /\b((this|the) (role|position|job|incumbent)|(ideal|successful) candidate|(plays?|playing) an? (\w+ )?role|you will be (responsible|part)|sits at the heart|end to end, )\b|\b(is|be) responsible for\b/i;
+const INTRO = /\b((this|the) (role|position|job|incumbent)|(ideal|successful) candidate|(plays?|playing) an? (\w+ )?role|you will be (responsible|part)|sits at the heart|behind every|end to end, )\b|\b(is|be) responsible for\b/i;
 
 const ROLE =
   /\b((senior|junior|assistant|associate|deputy|lead|sr\.?|jr\.?) )?((accounts?|finance|purchase|billing|commercial|payables?|AP|accounting|product|back office)( (payable|builder|& finance|and finance))?) (executive|assistant|officer|associate|analyst|manager|specialist|intern|coordinator|clerk|lead)\b|\b(senior |junior |assistant )?accountant\b/i;
@@ -67,7 +67,10 @@ export function readPost(text: string, hints: { title?: string; company?: string
 
   const duties: string[] = [];
   let inDuties = !hasDutySection;
-  for (const line of lines) {
+  for (const raw of lines) {
+    // Some posts mark headings with a star: "Vendor Reconciliation*"
+    if (/\*$/.test(raw) && isHeading(raw) && !DUTY_HEADING.test(raw) && !OTHER_HEADING.test(raw)) continue;
+    const line = raw.replace(/\*/g, "").trim();
     if (isHeading(line)) {
       if (DUTY_HEADING.test(line)) {
         inDuties = true;
