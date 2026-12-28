@@ -1,0 +1,22 @@
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import "./globals.css";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+
+export const metadata: Metadata = {
+  title: "Hire Pazy",
+  description: "Paste a job post for vendor bill work and see Pazy's resume for it.",
+  robots: { index: false, follow: false },
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={inter.variable}>
+      <body>
+        {children}
+        <footer className="site-footer">Independent project by Tanishq Bhakar. Not made by Pazy.</footer>
+      </body>
+    </html>
+  );
+}
