@@ -1,13 +1,33 @@
+import Link from "next/link";
 import { PasteBox } from "@/components/paste-box";
+import { PazyResume } from "@/components/pazy-resume";
 
 export default function Home() {
   return (
     <main className="page">
-      <header className="intro">
-        <h1>Write Pazy&apos;s resume</h1>
-        <p>Paste a job post for vendor bill work. See which duties Pazy can do, with proof for each one.</p>
-      </header>
-      <PasteBox />
+      <section className="hero no-print">
+        <div>
+          <h1>Pazy is looking for work</h1>
+          <p>Companies post jobs for vendor bill work, and Pazy does a good part of that work. Paste a job post to see Pazy&apos;s resume for it.</p>
+          <div className="buttons">
+            <a className="main-button" href="#write">
+              Paste a job post
+            </a>
+            <Link className="button" href="/companies">
+              See who is hiring
+            </Link>
+          </div>
+        </div>
+        <div className="preview">
+          <div className="preview-page" aria-hidden="true" inert>
+            <PazyResume />
+          </div>
+          <Link href="/pazy" aria-label="Open Pazy's general resume" />
+        </div>
+      </section>
+      <section id="write" aria-label="Write a resume">
+        <PasteBox />
+      </section>
     </main>
   );
 }

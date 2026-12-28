@@ -7,8 +7,9 @@ export function SiteHeader() {
         Hire Pazy
       </Link>
       <nav aria-label="Main">
-        <Link href="/">Write a resume</Link>
+        <Link href="/pazy">Resume</Link>
         <Link href="/companies">Companies</Link>
+        <Link href="/missing">Missing skills</Link>
       </nav>
     </header>
   );
