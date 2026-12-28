@@ -1,5 +1,16 @@
 # Changelog
 
+## Version 3.2 (v3.2.0), 29 Dec 2026
+
+A resume that shows more and says less.
+
+- The path of one bill in 7 steps. On a job resume, only the steps the post asks for are lit
+- Work experience is now a chart: before and after for four customers, with proof links
+- A ring for the match score, 200 dots for ₹200 crore, and small charts for the other numbers
+- A "Book a call" button at the top, in place of the year
+- Rows share the free space, so a short post has no empty area
+- `npm run check:proof` now checks 51 quotes
+
 ## Version 3.1 (v3.1.0), 29 Dec 2026
 
 Ready to put online.
