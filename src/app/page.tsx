@@ -8,7 +8,7 @@ export default function Home() {
       <section className="hero no-print">
         <div>
           <h1>Pazy is looking for work</h1>
-          <p>Companies post jobs for vendor bill work, and Pazy does a good part of that work. Paste a job post to see Pazy&apos;s resume for it.</p>
+          <p>Companies post jobs for vendor bill work, and Pazy does a good part of that work. So every post is a possible customer. Paste one to see Pazy&apos;s resume for it.</p>
           <div className="buttons">
             <a className="main-button" href="#write">
               Paste a job post
