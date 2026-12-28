@@ -70,9 +70,11 @@ Stop the website before you run these. Only one program can use the local data a
 
 The finder asks the open API of [freehire.me](https://freehire.me). It drops agencies, outsourcing firms, jobs outside India, posts with no sign of Indian bills, and companies already named as Pazy customers. The API is free for personal use. A product needs their paid plan.
 
-**Real company names are never in this repository.** `data/private/` and `.data/` are ignored by git. Visitors without the private link see 12 made-up companies.
+**Real company names are never in this repository.** `data/private/` and `.data/` are ignored by git. A hosted site shows 12 made-up companies until its owner opens the real list.
 
-**To put it online:** set `DATABASE_URL` (any Postgres) and `ACCESS_KEY` (16 characters or more). Then share `https://your-site/open?key=YOUR_KEY`. If the key is missing, the site stays closed and shows samples only. See `.env.example`.
+**To put it online:** set `DATABASE_URL` (any Postgres) and `ACCESS_KEY` (16 characters or more). Then share `https://your-site/open?key=YOUR_KEY`. If the key is missing, the site stays closed and shows samples only. To show the list to everyone who has the address, set `OPEN_LIST=yes`. See `.env.example`.
+
+`npm run upload` copies the companies on your computer to the online database. It needs `DATABASE_URL`, and it removes email addresses from the posts first.
 
 ## How good is it?
 

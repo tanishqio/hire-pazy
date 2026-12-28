@@ -1,5 +1,12 @@
 # Changelog
 
+## Version 3.1 (v3.1.0), 29 Dec 2026
+
+Ready to put online.
+
+- `OPEN_LIST=yes` shows the real list to everyone who has the address, with no private link. It is off by default
+- `npm run upload` copies the companies from your computer to the online database, without the email addresses in the posts
+
 ## Version 3 (v3.0.0), 29 Dec 2026
 
 A resume people want to open, and a list that learns what works.
