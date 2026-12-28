@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { aiReaderOn, readPostWithAi } from "@/lib/ai-reader";
+import { canSeeCompanies } from "@/lib/access";
 import { MAX_POST } from "@/lib/reader";
 import { resumeFor, resumeFromText } from "@/lib/resume";
 
@@ -15,7 +16,8 @@ export async function POST(request: Request) {
     return Response.json({ error: body.error.issues[0]?.message ?? "Please paste a job post." }, { status: 400 });
   }
   const { text, title, company } = body.data;
-  const read = aiReaderOn() ? await readPostWithAi(text, { title, company }) : null;
+  // AI costs money, so only people with the private link can use it.
+  const read = aiReaderOn() && (await canSeeCompanies()) ? await readPostWithAi(text, { title, company }) : null;
   const resume = read ? resumeFor(read, "ai") : resumeFromText(text, { title, company });
   if (!resume) {
     return Response.json({ error: "I could not find any duties in this text. Please paste the part that lists the work." }, { status: 422 });
