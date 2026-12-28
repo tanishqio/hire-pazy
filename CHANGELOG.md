@@ -1,5 +1,19 @@
 # Changelog
 
+## Version 3 (v3.0.0), 29 Dec 2026
+
+A resume people want to open, and a list that learns what works.
+
+- A colourful A4 resume with charts: a general one for Pazy, and one for each job
+- Every number on it is a claim from Pazy's site, with a link. `npm run check:proof` now checks 50 quotes
+- Contact links for Pazy: website, call, phone, LinkedIn, X, the founders and a podcast
+- Companies are ranked, and each one shows why
+- "Good lead" and "Bad lead" buttons, with the share of good leads on top
+- A page of work that companies ask for and Pazy does not list
+- Paste Pazy's own intern post to see the new ending
+- The plain resume from version 1 is one click away
+- A more exact reason is shown first beside each duty
+
 ## Version 2 (v2.0.0), 29 Dec 2026
 
 From one post at a time to a list of companies.

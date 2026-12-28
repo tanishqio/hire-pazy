@@ -7,13 +7,17 @@ Each duty in the post gets a **Yes**, **Partly** or **No**. Every Yes links to t
 
 > Independent project by Tanishq Bhakar. Not made by Pazy.
 
+| Pazy's general resume | Pazy's resume for one job |
+|---|---|
+| ![Pazy's general resume, one colourful A4 page](docs/general-resume.png) | ![Pazy's resume for a made-up mattress maker](docs/job-resume.png) |
+
 ## Versions
 
 | Version | What it adds | See it |
 |---|---|---|
 | **1** | Paste one job post, get one plain resume and a PDF | `git checkout v1.0.0` |
 | **2** | Finds companies hiring for this work, keeps them in a list, opens with a private link | `git checkout v2.0.0` |
-| 3 | Colourful A4 resume, best companies first, feedback | later |
+| **3** | Colourful A4 resume with charts, best companies first, missing skills, good or bad lead buttons | `git checkout v3.0.0` |
 
 What changed in each one: [CHANGELOG.md](CHANGELOG.md)
 
@@ -23,7 +27,7 @@ What changed in each one: [CHANGELOG.md](CHANGELOG.md)
 
 **Bet.** A resume that answers the company's own post, line by line, will get more replies than a brochure.
 
-**How we will know.** Out of 10 resumes, how many does the sales team say it would send? Version 3 counts this.
+**How we will know.** Out of 10 resumes, how many does the sales team say it would send? The "Good lead" and "Bad lead" buttons count this.
 
 **What it does not say.** It never says "do not hire this person". Pazy's own customers still hire for these jobs. The line is: "I do the bill work. Your new hire does the rest."
 
@@ -35,6 +39,16 @@ You need Node 22.
 npm install
 npm run dev        # http://localhost:3000
 ```
+
+| Page | What is there |
+|---|---|
+| `/` | Paste a job post, get a resume. Switch between colour and plain, save as PDF |
+| `/pazy` | Pazy's general resume, one A4 page |
+| `/companies` | Companies hiring for this work, best match first, with the reasons |
+| `/companies/...` | Pazy's resume for that company |
+| `/missing` | Work that companies ask for and Pazy does not list |
+
+When you save the PDF, choose A4 and turn on "Background graphics".
 
 | Command | What it does |
 |---|---|
@@ -79,7 +93,9 @@ The marks are a first pass and still need a check by someone who does this work.
 3. `src/lib/resume.ts` adds up the score. A Yes counts 1, a Partly counts half.
 
 4. `src/lib/finder.ts` cleans the jobs that `npm run find` brings in.
-5. `src/lib/company-data.ts` is the only door to company names, and it checks the private link first.
+5. `src/lib/rank.ts` puts the best companies first and counts the missing skills.
+6. `src/components/job-resume.tsx` and `pazy-resume.tsx` draw the A4 pages.
+7. `src/lib/company-data.ts` is the only door to company names, and it checks the private link first.
 
 The site is plain Next.js, TypeScript and Postgres SQL. On your own computer the database runs inside the site, so there is nothing to install.
 
