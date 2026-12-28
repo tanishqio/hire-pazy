@@ -1,0 +1,220 @@
+[
+  {
+    "id": "sample-restaurant-chain",
+    "company": "Restaurant chain",
+    "city": "Mumbai",
+    "role": "Account assistant",
+    "source": "sample",
+    "posted": "2026-12-18",
+    "duties": [
+      "Check supplier bills against purchase orders and goods receipts",
+      "Keep vendor ledgers matched",
+      "Prepare the weekly vendor payment list",
+      "Check staff expense claims and petty cash",
+      "Match daily restaurant sales with card settlements",
+      "Post month-end provisions"
+    ],
+    "tool": "Tally",
+    "note": "Many outlets with small supplier bills."
+  },
+  {
+    "id": "sample-mattress-maker",
+    "company": "Mattress maker",
+    "city": "Noida",
+    "role": "Accounts payable executive",
+    "source": "sample",
+    "posted": "2026-12-22",
+    "duties": [
+      "Enter vendor invoices after a three-way match",
+      "Get approvals before payment",
+      "Run vendor payments by NEFT and RTGS",
+      "Reconcile vendor statements",
+      "Deduct TDS on contractor bills",
+      "Prepare payables ageing reports",
+      "Support month-end closing"
+    ],
+    "tool": "SAP Business One",
+    "note": "Buys raw material from many small suppliers."
+  },
+  {
+    "id": "sample-eye-hospital",
+    "company": "Eye hospital",
+    "city": "Delhi",
+    "role": "Accountant, payables",
+    "source": "sample",
+    "posted": "2026-12-15",
+    "duties": [
+      "Process vendor invoices and payment requests",
+      "Check invoices with purchase orders",
+      "Reconcile vendor ledgers",
+      "Make vendor payments on time",
+      "Keep invoice papers in order",
+      "Talk to vendors about payment questions",
+      "Help with monthly closing"
+    ],
+    "tool": null,
+    "note": "Medical supplies come from many vendors."
+  },
+  {
+    "id": "sample-dental-clinics",
+    "company": "Dental clinic chain",
+    "city": "Bengaluru",
+    "role": "Finance executive",
+    "source": "sample",
+    "posted": "2026-12-20",
+    "duties": [
+      "Collect bills from every clinic",
+      "Enter bills by cost centre",
+      "Check employee reimbursement claims",
+      "Track branch budgets",
+      "Pay clinic vendors every week",
+      "Prepare bank reconciliation"
+    ],
+    "tool": "Zoho Books",
+    "note": "Bills arrive from many branches."
+  },
+  {
+    "id": "sample-solar-company",
+    "company": "Solar project company",
+    "city": "Hyderabad",
+    "role": "Accounts payable associate",
+    "source": "sample",
+    "posted": "2026-12-11",
+    "duties": [
+      "Match contractor bills with purchase orders and contracts",
+      "Track vendor advances",
+      "Watch the MSME 45-day limit",
+      "Release vendor payments after approval",
+      "Prepare vendor outstanding reports",
+      "Book accruals and provisions"
+    ],
+    "tool": "SAP",
+    "note": "Project sites with many contractors."
+  },
+  {
+    "id": "sample-snack-brand",
+    "company": "Snack brand",
+    "city": "Pune",
+    "role": "Accounts executive",
+    "source": "sample",
+    "posted": "2026-12-23",
+    "duties": [
+      "Record purchase invoices and expense bills",
+      "Match purchases with GSTR-2B",
+      "Process vendor payments",
+      "Follow up with distributors for customer payments",
+      "Issue sales invoices",
+      "Prepare payables MIS"
+    ],
+    "tool": "Tally",
+    "note": "Sells online and through shops."
+  },
+  {
+    "id": "sample-school-group",
+    "company": "School group",
+    "city": "Jaipur",
+    "role": "Accounts assistant",
+    "source": "sample",
+    "posted": "2026-12-09",
+    "duties": [
+      "Verify vendor bills and supporting papers",
+      "Raise purchase orders for each campus",
+      "Manage petty cash",
+      "Collect school fees from debtors",
+      "Process monthly payroll",
+      "Prepare expense reports"
+    ],
+    "tool": "Tally",
+    "note": "Several campuses, one finance team."
+  },
+  {
+    "id": "sample-ev-maker",
+    "company": "Electric scooter maker",
+    "city": "Chennai",
+    "role": "Payables analyst",
+    "source": "sample",
+    "posted": "2026-12-19",
+    "duties": [
+      "Verify import purchase documents and customs papers",
+      "Match invoices with purchase orders and GRN",
+      "Reconcile vendor accounts",
+      "Process vendor payments",
+      "Maintain vendor master records",
+      "Report payables KPIs"
+    ],
+    "tool": "Oracle NetSuite",
+    "note": "Parts suppliers in India and abroad."
+  },
+  {
+    "id": "sample-logistics-firm",
+    "company": "Logistics company",
+    "city": "Gurugram",
+    "role": "Senior accounts executive",
+    "source": "sample",
+    "posted": "2026-12-05",
+    "duties": [
+      "Check transporter bills and fuel card spending",
+      "Process transporter payments",
+      "Track advances paid to vendors",
+      "Follow up customer billing",
+      "Reconcile bank accounts",
+      "File GST and TDS returns"
+    ],
+    "tool": "Tally",
+    "note": "Hundreds of transporters."
+  },
+  {
+    "id": "sample-paint-maker",
+    "company": "Paint maker",
+    "city": "Ahmedabad",
+    "role": "Junior accounts executive",
+    "source": "sample",
+    "posted": "2026-12-16",
+    "duties": [
+      "Enter purchase bills and vouchers",
+      "Verify bills with purchase orders",
+      "Maintain vendor ledgers",
+      "Prepare payment vouchers",
+      "Maintain stock records",
+      "Assist in GST filing"
+    ],
+    "tool": "Tally",
+    "note": "Growing maker with a small finance team."
+  },
+  {
+    "id": "sample-diagnostics-chain",
+    "company": "Diagnostics lab chain",
+    "city": "Kolkata",
+    "role": "Accounts payable officer",
+    "source": "sample",
+    "posted": "2026-12-21",
+    "duties": [
+      "Receive invoices from all labs by email",
+      "Stop duplicate invoices",
+      "Route bills for approval",
+      "Pay vendors twice a week",
+      "Reply to vendor queries on payment status",
+      "Prepare payables ageing"
+    ],
+    "tool": "Microsoft Dynamics",
+    "note": "Bills come from every lab."
+  },
+  {
+    "id": "sample-furniture-startup",
+    "company": "Furniture startup",
+    "city": "Bengaluru",
+    "role": "Finance associate",
+    "source": "sample",
+    "posted": "2026-12-24",
+    "duties": [
+      "Own the procure to pay cycle",
+      "Onboard vendors with GST and PAN checks",
+      "Check company card expenses",
+      "Process staff reimbursements",
+      "Prepare monthly financial statements",
+      "Coordinate with auditors"
+    ],
+    "tool": "Zoho Books",
+    "note": "Young company with quick growth."
+  }
+]
