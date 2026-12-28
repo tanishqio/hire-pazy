@@ -1,6 +1,6 @@
 {
   "name": "hire-pazy",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "private": true,
   "type": "module",
   "description": "Paste a job post for vendor bill work and get Pazy's resume for that job.",
@@ -14,7 +14,8 @@
     "score": "tsx scripts/score.ts",
     "check:proof": "tsx scripts/check-proof.ts",
     "find": "tsx scripts/find-jobs.ts",
-    "import": "tsx scripts/import-companies.ts"
+    "import": "tsx scripts/import-companies.ts",
+    "upload": "tsx scripts/upload.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
