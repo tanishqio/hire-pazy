@@ -17,6 +17,13 @@ describe("reading a post", () => {
     expect(post.duties).toHaveLength(3);
   });
 
+  it("skips starred headings", () => {
+    expect(readPost("Responsibilities\n*Vendor Payment Management*\nInvoice Checks:* Verify vendor invoices\nProcess vendor payments").duties).toEqual([
+      "Invoice Checks: Verify vendor invoices",
+      "Process vendor payments",
+    ]);
+  });
+
   it("survives very long and odd text", () => {
     expect(readPost("a".repeat(MAX_POST * 2)).duties).toEqual([]);
     expect(readPost("<script>alert(1)</script>").duties).toEqual([]);

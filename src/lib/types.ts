@@ -28,6 +28,8 @@ export interface Skill {
   level: "yes" | "partly";
   /** A small helping skill. It does not count when the rest of the duty belongs to a person. */
   minor?: boolean;
+  /** Fits many duties, so a more exact skill is shown before it. */
+  broad?: boolean;
   /** A general skill. It drops out when a full skill from one of these areas covers the duty. */
   yieldsTo?: Area[];
   proof?: Proof;
