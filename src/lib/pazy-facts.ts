@@ -21,16 +21,17 @@ export const facts = {
 export const whiteGoldHours = { before: 185, after: 85 };
 
 export interface Change {
+  /** The heading: a customer, or what got better. */
   customer: string;
   label: string;
   /** size is only for the height of the bar, in the unit written in the comment. */
   before: { text: string; size: number };
   after: { text: string; size: number };
-  proof: Proof;
+  proof?: Proof;
 }
 
 /** What changed for four customers, in their own stories on Pazy's site. */
-export const changes: Change[] = [
+export const changes: (Change & { proof: Proof })[] = [
   // bills a month
   { customer: "Inc42", label: "bills a month, same team", before: { text: "100", size: 100 }, after: { text: "400", size: 400 }, proof: { url: `${site}/blogs/how-inc42-runs-finance-with-pazy`, quote: "When the volume went from 100 to 400 invoices a month, the team didn't grow." } },
   // working hours, 8 in a day, middle of each range

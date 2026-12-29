@@ -19,6 +19,7 @@ export const pazy: Candidate = {
     /\be-?[ -]?(way bills?|invoic\w*)/gi,
     // Issuing a bill is selling. Entering one is buying.
     /\b(issu|rais|generat)\w*\b[^.]*\b(invoices?|bills?|notes?)\b/gi,
+    /\bprepar\w* (and \w+ )?(tax |GST )?(invoices?|bills?)\b(?! for payment)/gi,
     /\b(before|timely|ensure) (billing|invoicing)\b|\bbilling (records?|for)\b/gi,
   ],
   skills: [

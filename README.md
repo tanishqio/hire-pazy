@@ -17,7 +17,8 @@ Each duty in the post gets a **Yes**, **Partly** or **No**. Every Yes links to t
 |---|---|---|
 | **1** | Paste one job post, get one plain resume and a PDF | `git checkout v1.0.0` |
 | **2** | Finds companies hiring for this work, keeps them in a list, opens with a private link | `git checkout v2.0.0` |
-| **3** | Colourful A4 resume with charts, best companies first, missing skills, good or bad lead buttons | `git checkout v3.0.0` |
+| **3** | Colourful A4 resume with charts, best companies first, missing skills | `git checkout v3.0.0` |
+| **4** | A live engine that finds new companies by itself, a first message for each one, an architecture page | `git checkout v4.0.0` |
 
 What changed in each one: [CHANGELOG.md](CHANGELOG.md)
 
@@ -27,7 +28,7 @@ What changed in each one: [CHANGELOG.md](CHANGELOG.md)
 
 **Bet.** A resume that answers the company's own post, line by line, will get more replies than a brochure.
 
-**How we will know.** Out of 10 resumes, how many does the sales team say it would send? The "Good lead" and "Bad lead" buttons count this.
+**How we will know.** Out of 10 resumes, how many does the sales team say it would send? The question "Would you send it?" beside each company counts this.
 
 **What it does not say.** It never says "do not hire this person". Pazy's own customers still hire for these jobs. The line is: "I do the bill work. Your new hire does the rest."
 
@@ -44,9 +45,10 @@ npm run dev        # http://localhost:3000
 |---|---|
 | `/` | Paste a job post, get a resume. Switch between colour and plain, save as PDF |
 | `/pazy` | Pazy's general resume, one A4 page |
-| `/companies` | Companies hiring for this work, best match first, with the reasons |
-| `/companies/...` | Pazy's resume for that company |
+| `/companies` | The engine with its live button, then every company, best match first, with the reasons |
+| `/companies/...` | Pazy's resume for that company, and a first message to go with it |
 | `/missing` | Work that companies ask for and Pazy does not list |
+| `/architecture` | How it all works, with a box to try the matcher on one line |
 
 When you save the PDF, choose A4 and turn on "Background graphics".
 
@@ -68,13 +70,28 @@ npm run import                   # load your own list from data/private/companie
 
 Stop the website before you run these. Only one program can use the local data at a time.
 
-The finder asks the open API of [freehire.me](https://freehire.me). It drops agencies, outsourcing firms, jobs outside India, posts with no sign of Indian bills, and companies already named as Pazy customers. The API is free for personal use. A product needs their paid plan.
+### The engine
+
+The "Find new companies" button and `npm run find` start the same engine. It reads job posts from the open API of [freehire.me](https://freehire.me), then drops:
+
+- closed jobs and jobs outside India
+- agencies, outsourcing firms and firms that do bills for others
+- companies already named as Pazy customers, and companies that sell the same kind of software
+- other kinds of jobs
+- posts with no sign of Indian bills (GST, TDS, Tally)
+- posts where Pazy covers under half of the work, or under 40% when the title names payables
+
+In a run over 30 days on 29 Dec 2026 it read 3,748 posts and kept 92 companies.
+
+It waits between requests, stops at the first refusal, rests 10 minutes between two runs, and removes emails and phone numbers from the posts. The API is free for personal use. A product needs their paid plan.
 
 **Real company names are never in this repository.** `data/private/` and `.data/` are ignored by git. A hosted site shows 12 made-up companies until its owner opens the real list.
 
 **To put it online:** set `DATABASE_URL` (any Postgres) and `ACCESS_KEY` (16 characters or more). Then share `https://your-site/open?key=YOUR_KEY`. If the key is missing, the site stays closed and shows samples only. To show the list to everyone who has the address, set `OPEN_LIST=yes`. See `.env.example`.
 
-`npm run upload` copies the companies on your computer to the online database. It needs `DATABASE_URL`, and it removes email addresses from the posts first.
+**To run it every morning:** set `CRON_SECRET` (16 characters or more). `vercel.json` starts `/api/find/daily` at 8:00 in India.
+
+`npm run upload` copies the companies on your computer to the online database. It needs `DATABASE_URL`, and it removes emails and phone numbers from the posts first.
 
 ## How good is it?
 
@@ -93,11 +110,13 @@ The marks are a first pass and still need a check by someone who does this work.
 1. `src/lib/reader.ts` finds the duties in the post.
 2. `src/lib/matcher.ts` compares each duty with `src/lib/pazy.ts`, the skill sheet.
 3. `src/lib/resume.ts` adds up the score. A Yes counts 1, a Partly counts half.
-
-4. `src/lib/finder.ts` cleans the jobs that `npm run find` brings in.
+4. `src/lib/engine.ts` reads new job posts, and `src/lib/finder.ts` cleans them.
 5. `src/lib/rank.ts` puts the best companies first and counts the missing skills.
-6. `src/components/job-resume.tsx` and `pazy-resume.tsx` draw the A4 pages.
-7. `src/lib/company-data.ts` is the only door to company names, and it checks the private link first.
+6. `src/lib/message.ts` writes the first message in the company's own words.
+7. `src/components/job-resume.tsx` and `pazy-resume.tsx` draw the A4 pages.
+8. `src/lib/company-data.ts` is the only door to company names, and it checks the private link first.
+
+![The architecture page](docs/architecture.png)
 
 The site is plain Next.js, TypeScript and Postgres SQL. On your own computer the database runs inside the site, so there is nothing to install.
 

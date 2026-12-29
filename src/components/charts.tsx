@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { Rare } from "@/lib/applicant-facts";
 import type { Change } from "@/lib/pazy-facts";
 import type { Step } from "@/lib/steps";
 import { Proof } from "./sheet";
@@ -55,10 +56,10 @@ export function TwoBars({ before, after, unit, label }: { before: number; after:
 
 const COLOURS = ["var(--lime)", "var(--mint)", "var(--coral)", "#9db0ff"];
 
-/** What changed for each customer. Every pair of bars has its own scale. */
+/** Before and after. Every pair of bars has its own scale. */
 export function Changes({ data }: { data: Change[] }) {
   return (
-    <ul className="changes">
+    <ul className="changes" style={{ gridTemplateColumns: `repeat(${data.length}, 1fr)` }}>
       {data.map((change, index) => {
         const most = Math.max(change.before.size, change.after.size);
         return (
@@ -73,11 +74,32 @@ export function Changes({ data }: { data: Change[] }) {
             </div>
             <p>
               <b>{change.customer}</b>
-              <Proof url={change.proof.url}>{change.label}</Proof>
+              {change.proof ? <Proof url={change.proof.url}>{change.label}</Proof> : change.label}
             </p>
           </li>
         );
       })}
+    </ul>
+  );
+}
+
+/** One in how many. The longer the bar, the fewer people got there. */
+export function RareBars({ data }: { data: Rare[] }) {
+  const most = Math.max(...data.map((item) => item.oneIn));
+  return (
+    <ul className="rare">
+      {data.map((item) => (
+        <li key={item.name}>
+          <p>
+            <b>{item.url ? <Proof url={item.url}>{item.name}</Proof> : item.name}</b>
+            {item.detail}
+          </p>
+          <div>
+            <i style={{ width: `calc((100% - 19mm) * ${item.oneIn / most})` }} />
+            <strong>1 in {item.oneIn}</strong>
+          </div>
+        </li>
+      ))}
     </ul>
   );
 }

@@ -147,6 +147,56 @@
 .fill { display: flex; flex-direction: column; }
 .fill .duty-rows { display: flex; flex: 1; flex-direction: column; }
 .fill .duty-rows li { flex: 1; align-content: center; max-height: 24mm; }
+/* The ending: Tanishq's own two pages */
+.sheet-top-me { height: 82mm; }
+.sheet .sheet-top-me .tile { padding-block: 2.6mm; }
+.sheet .sheet-top-me .big strong { font-size: 21pt; }
+.sheet .sheet-top-me .pair .big strong { font-size: 17pt; }
+.sheet .sheet-top-me .big > span { margin-top: 0.6mm; font-size: 8.8pt; }
+.sheet-top-me .long-names b { min-height: 9.2mm; }
+.work-tile { display: flex; flex-direction: column; }
+.work-head { display: flex; align-items: baseline; gap: 3mm; }
+.sheet .work-letter { margin-left: auto; color: var(--lime); font-weight: 700; }
+.sheet .work-what { color: #d3d5dd; font-size: 8.4pt; }
+.work-body { display: flex; gap: 6mm; margin-top: 1mm; }
+.sheet .work-body .changes { flex: 1; }
+.work-body .change-bars { flex: none; height: 26mm; min-height: 0; }
+.work-body .change-bars b { font-size: 9pt; }
+.work-body .change-bars span:last-child b { font-size: 12pt; }
+.parents { width: 40mm; }
+.parents b { display: block; color: var(--cream); font-size: 32pt; font-weight: 800; letter-spacing: -0.06em; line-height: 1; }
+.parents > span { font-size: 9pt; font-weight: 700; }
+.parents .dots { margin-top: 2mm; }
+.parents .dots > div { grid-template-columns: repeat(25, 1.1mm); gap: 0.4mm; }
+.parents .dots i { height: 1.1mm; background: var(--cream); }
+.parents .dots small { color: var(--soft); text-align: left; }
+.rare-tile { flex: 1; }
+.sheet .rare { display: grid; gap: 1.5mm; margin-top: 2mm; }
+.rare li { display: grid; grid-template-columns: 62mm 1fr; align-items: center; gap: 4mm; }
+.sheet .rare p { font-size: 8pt; line-height: 1.25; color: var(--soft); }
+.rare p b { display: block; color: var(--text); font-size: 9.4pt; letter-spacing: -0.02em; }
+.rare li > div { display: flex; align-items: center; gap: 2mm; }
+.rare i:not(.arrow) { flex: none; height: 5mm; border-radius: 0 1.2mm 1.2mm 0; background: var(--lime); }
+.rare strong { font-size: 11pt; letter-spacing: -0.03em; white-space: nowrap; }
+.sheet .my-duties { flex: none; }
+.sheet .my-duties .duty-rows { margin-top: 0; }
+.my-duties .duty-rows li:first-child { border-top: 0; }
+.sheet .my-duties .duty-rows li { padding: 2.4mm 0; font-size: 9.2pt; }
+.sheet .part { padding: 1mm 1mm 0; }
+.projects { display: grid; flex: 1; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+.sheet .project { display: flex; flex-direction: column; }
+.sheet .project h3 { font-size: 13pt; }
+.sheet .project > p { margin-top: 0.8mm; font-size: 8.8pt; font-weight: 600; line-height: 1.3; }
+.sheet .project .big { margin-top: auto; }
+.sheet .project .big strong { font-size: 20pt; }
+.sheet .project .big > span { margin-top: 0.8mm; font-size: 8.8pt; }
+.sheet .project-links { display: flex; gap: 5mm; font-weight: 800; }
+.sheet .project .project-links { margin-top: 2mm; }
+.my-skills { display: flex; align-items: center; gap: 5mm; }
+.my-skills h3 { flex: none; }
+.sheet .my-skills ul { display: flex; flex-wrap: wrap; gap: 1.2mm; }
+.my-skills li { padding: 0.7mm 2.4mm; border-radius: 5mm; background: var(--edge); font-size: 8.2pt; font-weight: 700; }
+
 .talk { margin-top: auto; }
 .arrow { font-style: normal; }
 .sheet .talk p { display: flex; flex-wrap: wrap; gap: 1mm 8mm; margin-top: 1mm; font-size: 11pt; font-weight: 700; }
@@ -159,10 +209,16 @@
   .sheets .sheet-head { flex-wrap: wrap; }
   .sheets .bill-path { grid-template-columns: 1fr 1fr; gap: 3mm 1mm; }
   .sheets .path-tile > .legend, .sheets .changes-tile > .chart-note { position: static; margin: 1.5mm 0; }
-  .sheets .changes { grid-template-columns: 1fr 1fr; }
+  .sheets .changes { grid-template-columns: 1fr 1fr !important; }
   .sheets .change-bars { height: 34mm; }
   .sheets .stack { grid-auto-rows: auto; }
   .sheets .contact-tile ul { grid-template-columns: 1fr 1fr; }
+  .sheets .work-head, .sheets .work-body, .sheets .my-skills { flex-direction: column; align-items: stretch; gap: 1mm; }
+  .sheets .work-letter { margin-left: 0; }
+  .sheets .work-body .changes { grid-template-columns: 1fr 1fr !important; }
+  .sheets .rare li { grid-template-columns: 1fr; gap: 1mm; }
+  .sheets .projects { grid-template-columns: 1fr; }
+  .sheets .project .big { margin-top: 3mm; }
   .sheets .duty-rows li { grid-template-columns: 15mm 1fr; gap: 1mm 3mm; }
   .sheets .duty-rows li > :nth-child(n + 3) { grid-column: 2; text-align: left; }
 }

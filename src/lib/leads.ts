@@ -72,6 +72,10 @@ export async function saveLeads(db: Db, leads: Lead[]) {
 
 export const knownCompanies = async (db: Db) => new Set((await db.query<{ key: string }>("select company_key as key from leads")).map((row) => row.key));
 
+/** Companies the engine added in the last two days. */
+export const listNew = async (db: Db) =>
+  new Set((await db.query<{ id: string }>("select id from leads where source = 'finder' and created_at > now() - interval '2 days'")).map((row) => row.id));
+
 /** One answer for each company. The last one counts, and null removes it. */
 export async function saveVote(db: Db, id: string, good: boolean | null) {
   if (good === null) await db.query("delete from votes where lead_id = $1", [id]);

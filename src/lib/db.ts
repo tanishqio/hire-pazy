@@ -32,6 +32,21 @@ const SCHEMA = [
     good boolean not null,
     voted_at timestamptz not null default now()
   )`,
+  `create table if not exists runs (
+    id integer generated always as identity primary key,
+    started_by text not null check (started_by in ('button', 'daily', 'command')),
+    finished_at timestamptz not null default now(),
+    days integer not null,
+    read integer not null,
+    good integer not null,
+    added integer not null,
+    dropped jsonb not null default '{}'
+  )`,
+  // One row. It keeps two runs from starting together, and gives the job API a rest.
+  `create table if not exists engine_turn (
+    id integer primary key check (id = 1),
+    taken_at timestamptz not null
+  )`,
 ];
 
 async function setUp(db: Db): Promise<Db> {

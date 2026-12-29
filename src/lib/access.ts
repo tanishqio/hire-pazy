@@ -38,3 +38,9 @@ export const hasPrivateLink = async () => isAllowed((await cookies()).get(COOKIE
 
 /** The cookie is read first even when the list is open, so Next.js never saves the page at build time. */
 export const canSeeCompanies = async () => (await hasPrivateLink()) || isListOpen();
+
+/** The daily run is started by the host's timer, which sends this secret. Without a secret it never runs. */
+export function isTimer(header: string | null): boolean {
+  const secret = process.env.CRON_SECRET ?? "";
+  return secret.length >= MIN_KEY && header !== null && same(digest(header), digest(`Bearer ${secret}`));
+}

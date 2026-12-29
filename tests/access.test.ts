@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { GET } from "@/app/open/route";
-import { isAllowed, isListOpen, ticket } from "@/lib/access";
+import { GET as daily } from "@/app/api/find/daily/route";
+import { isAllowed, isListOpen, isTimer, ticket } from "@/lib/access";
 
 const KEY = "a-long-secret-key-for-tests";
 const setKey = (value: string) => vi.stubEnv("ACCESS_KEY", value);
@@ -53,5 +54,22 @@ describe("the private link", () => {
     expect(good.headers.get("set-cookie")).not.toContain(KEY);
     expect(GET(new Request("https://site.test/open?key=wrong")).headers.get("set-cookie")).toBeNull();
     expect(GET(new Request("https://site.test/open")).headers.get("set-cookie")).toBeNull();
+  });
+});
+
+describe("the daily timer", () => {
+  it("runs only with the right secret", async () => {
+    vi.stubEnv("CRON_SECRET", KEY);
+    expect(isTimer(`Bearer ${KEY}`)).toBe(true);
+    expect(isTimer(KEY)).toBe(false);
+    expect(isTimer(null)).toBe(false);
+    expect((await daily(new Request("https://site.test/api/find/daily"))).status).toBe(401);
+  });
+
+  it("never runs when no secret, or a short one, is set", () => {
+    for (const secret of ["", "short"]) {
+      vi.stubEnv("CRON_SECRET", secret);
+      expect(isTimer(`Bearer ${secret}`)).toBe(false);
+    }
   });
 });

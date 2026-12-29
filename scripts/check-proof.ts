@@ -41,6 +41,10 @@ const proofs = [
 ];
 for (const { id, proof } of proofs) {
   if (!proof) continue;
+  if (proof.scan) {
+    console.log(`BY EYE   ${id}: "${proof.quote}" on ${proof.url}`);
+    continue;
+  }
   try {
     if ((await read(proof.url)).includes(squash(proof.quote))) good += 1;
     else {
