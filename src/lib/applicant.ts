@@ -1,11 +1,9 @@
 import { links } from "./applicant-facts";
 import type { Candidate } from "./types";
 
-const repo = "https://github.com/tanishqio/cold-emailing-for-startups";
-
 /**
- * The second candidate: Tanishq Bhakar. He follows the same rule as Pazy.
- * Work without a public link stays at "partly".
+ * The second candidate: Tanishq Bhakar, for the ending.
+ * Internship work has no public page, so there the resume says "ask me" in place of a link.
  */
 export const applicant: Candidate = {
   name: "Tanishq",
@@ -23,8 +21,9 @@ export const applicant: Candidate = {
       id: "talk-to-users",
       area: "product",
       name: "Talk to users",
-      says: "I interviewed 150 parents at Palanam and found why they switched the filter off. It has no public link, so I count it as partly.",
-      level: "partly",
+      says: "At the Ministry I talked to professors who used the Innovation Ambassador portal, understood their problems, and used SQL to see who was active in each state. At Palanam I interviewed 150 parents.",
+      level: "yes",
+      askMe: true,
       match: [/\b(talk|speak|interview)\w*\b[^.]*\b(customers?|users?)\b|\buser research\b|\busage data\b/i],
     },
     {
@@ -40,17 +39,18 @@ export const applicant: Candidate = {
       id: "build-with-ai",
       area: "product",
       name: "Build with AI agents",
-      says: "ColdStart, Kwik and this site went from an idea to a live site. The AI agents part has no link here, so I count it as partly.",
-      level: "partly",
+      says: "I use AI coding tools, and the architecture decisions are mine. I open my own pull requests, and I understand a change before I accept it.",
+      level: "yes",
+      proof: { url: "https://github.com/precice/precice.github.io/pull/795", quote: "Add Escape-key support to Algolia search dropdown" },
       match: [/\b(coding agents?|AI agents?)\b/i],
     },
     {
       id: "ship-and-measure",
       area: "product",
       name: "Ship, measure, repeat",
-      says: "ColdStart is scored against answers checked by hand: 14 of 16 right, then 17 of 17. This site is on version 4.",
+      says: "I shipped this site in 4 versions and tested it on 140 duties. It was right 77% of the time. I fixed the mistakes and got 83%.",
       level: "yes",
-      proof: { url: repo, quote: "score the results against hand-checked answers" },
+      proof: { url: links.thisSite, quote: "First run on new posts" },
       match: [/\bship\b[^.]*\b(measure|repeat|iterat\w*)\b|\bfirst version\b/i],
     },
   ],

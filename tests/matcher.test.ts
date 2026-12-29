@@ -48,8 +48,10 @@ describe("matching Pazy with a duty", () => {
 });
 
 describe("skill sheets", () => {
-  it.each([pazy, applicant])("$name: every yes has a link and a quote", (candidate) => {
-    for (const skill of candidate.skills.filter((item) => item.level === "yes")) {
+  it("never lets Pazy say \"ask me\"", () => expect(pazy.skills.filter((skill) => skill.askMe)).toEqual([]));
+
+  it.each([pazy, applicant])("$name: every other yes has a link and a quote", (candidate) => {
+    for (const skill of candidate.skills.filter((item) => item.level === "yes" && !item.askMe)) {
       expect(skill.proof?.url, skill.id).toMatch(/^https:\/\//);
       expect(skill.proof?.quote.length, skill.id).toBeGreaterThan(5);
     }
