@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { type Internship, links, ministry, palanam, type Project, projects, rare, skills } from "@/lib/applicant-facts";
+import { type Internship, links, ministry, palanam, rare, skills, thisSite } from "@/lib/applicant-facts";
 import type { Match } from "@/lib/types";
 import { Changes, Dots, RareBars } from "./charts";
 import { Big, BlockColumns, Legend, Proof, Sheet, Tile } from "./sheet";
@@ -31,24 +31,32 @@ function Work({ job, letter, children }: { job: Internship; letter?: string; chi
   );
 }
 
-function ProjectTile({ project, colour }: { project: Project; colour: "blue" | "lime" | "red" | "mint" | "cream" | "coral" }) {
+/** The one project that matters here: this site. */
+function ThisSite() {
   return (
-    <Tile colour={colour} className="project">
-      <h3>{project.name}</h3>
-      <p>{project.what}</p>
-      <Big value={project.big} label={project.label} />
-      <p className="project-links">
-        {project.links.map((link) => (
-          <Proof key={link.url} url={link.url}>
-            {link.text}
-          </Proof>
+    <Tile colour="dark" className="this-site">
+      <div className="work-head">
+        <h3>I built Hire Pazy for this job</h3>
+        <p className="work-letter">
+          <Proof url={links.thisSite}>Read the code</Proof>
+        </p>
+      </div>
+      <ol className="shipped">
+        {thisSite.versions.map((version, index) => (
+          <li key={version.name}>
+            <strong>{index + 1}</strong>
+            <p>
+              <b>{version.name}</b>
+              {version.what}
+            </p>
+          </li>
         ))}
-      </p>
+      </ol>
+      <Changes data={thisSite.changes} />
+      <p className="chart-note">Numbers from 29 Dec 2026. The 83% is on duties I had already seen, so new posts can score lower.</p>
     </Tile>
   );
 }
-
-const COLOURS = ["coral", "mint", "blue", "cream", "red", "lime"] as const;
 
 /** The ending: the job is not for Pazy, and this is who it is for. */
 export function ApplicantResume({ title, pazy, match, rows }: { title: string; pazy: Match; match: Match; rows: ReactNode }) {
@@ -102,12 +110,7 @@ export function ApplicantResume({ title, pazy, match, rows }: { title: string; p
       </Sheet>
       <Sheet title="Tanishq" side="Your intern post, line by line" button={EMAIL}>
         <Tile colour="dark" className="duties-tile roomy my-duties">{rows}</Tile>
-        <h3 className="part">Things I built</h3>
-        <div className="projects">
-          {projects.map((project, index) => (
-            <ProjectTile key={project.name} project={project} colour={COLOURS[index % COLOURS.length]!} />
-          ))}
-        </div>
+        <ThisSite />
         <Tile colour="dark" className="my-skills">
           <h3>I work with</h3>
           <ul>
