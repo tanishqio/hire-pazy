@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import { EXAMPLE_POST, INTERN_POST } from "@/lib/intern-post";
 import type { Resume } from "@/lib/resume";
 import { JobResume } from "./job-resume";
-import { ResumePage } from "./resume-page";
 import { ResumeView } from "./resume-view";
 
 export function PasteBox() {
@@ -80,7 +79,13 @@ export function PasteBox() {
           {error}
         </p>
       </form>
-      <div ref={result}>{resume && <ResumeView key={resume.post.title} colour={<JobResume resume={resume} />} plain={<ResumePage resume={resume} />} />}</div>
+      <div ref={result}>
+        {resume && (
+          <ResumeView>
+            <JobResume resume={resume} />
+          </ResumeView>
+        )}
+      </div>
     </>
   );
 }

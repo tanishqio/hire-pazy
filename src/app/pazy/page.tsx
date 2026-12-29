@@ -8,7 +8,9 @@ export default function PazyPage() {
   return (
     <main className="page">
       <h1 className="no-print page-title">Pazy&apos;s general resume</h1>
-      <ResumeView colour={<PazyResume />} />
+      <ResumeView>
+        <PazyResume />
+      </ResumeView>
     </main>
   );
 }

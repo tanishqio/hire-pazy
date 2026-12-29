@@ -1,3 +1,4 @@
+import { links } from "@/lib/applicant-facts";
 import { columns } from "@/lib/areas";
 import { facts, reasons, whiteGoldHours } from "@/lib/pazy-facts";
 import type { Resume } from "@/lib/resume";
@@ -5,7 +6,6 @@ import { steps, stepsAsked } from "@/lib/steps";
 import type { Duty, Verdict } from "@/lib/types";
 import { ApplicantResume } from "./applicant-resume";
 import { BillPath, Ring, TwoBars } from "./charts";
-import { reason } from "./resume-page";
 import { Big, BlockColumns, ContactTile, Legend, Proof, Sheet, Tile } from "./sheet";
 import { VerdictTag } from "./verdict";
 
@@ -14,10 +14,19 @@ const short = (text: string, most = 135) => (text.length <= most ? text : `${tex
 /** A short name for a proof link. */
 function page(address: string) {
   const { hostname, pathname } = new URL(address);
+  if (pathname.includes("/pull/")) return "pull request";
   if (hostname === "github.com") return "GitHub";
   if (hostname === "drive.google.com") return "letter";
   if (pathname.includes("tax-credit")) return "tax credit";
   return pathname.replace(/\/$/, "").split("/").at(-1)?.replaceAll("-", " ") || "live site";
+}
+
+/** The one-line reason beside a duty. */
+function reason(duty: Duty) {
+  const parts: string[] = [];
+  if (duty.skills[0]) parts.push(duty.skills[0].says);
+  if (duty.gaps.length > 0) parts.push(`Stays with a person: ${duty.gaps.map((gap) => gap.name.toLowerCase()).join(", ")}.`);
+  return parts.join(" ") || "Not on Pazy's public pages, so this stays with a person.";
 }
 
 /** About how tall one row is on paper, in millimetres. A roomy page uses bigger letters. */
@@ -48,7 +57,7 @@ export function intoPages(duties: Duty[]): Duty[][] {
   return pages;
 }
 
-function DutyRows({ duties }: { duties: Duty[] }) {
+function DutyRows({ duties, full = false }: { duties: Duty[]; full?: boolean }) {
   return (
     <ul className="duty-rows">
       {duties.map((duty) => {
@@ -56,9 +65,9 @@ function DutyRows({ duties }: { duties: Duty[] }) {
         return (
           <li key={duty.text}>
             <VerdictTag verdict={duty.verdict} />
-            <b title={duty.text}>{short(duty.text)}</b>
+            <b title={duty.text}>{full ? duty.text : short(duty.text)}</b>
             <span>{reason(duty)}</span>
-            <span className="row-proof">{proof && <Proof url={proof.url}>{page(proof.url)}</Proof>}</span>
+            <span className="row-proof">{proof ? <Proof url={proof.url}>{page(proof.url)}</Proof> : duty.verdict === "yes" && <a href={links.email}>ask me</a>}</span>
           </li>
         );
       })}
@@ -172,5 +181,5 @@ function OtherResume({ resume }: { resume: Resume }) {
       </Sheet>
     );
   }
-  return <ApplicantResume title={post.title} pazy={match} match={other} rows={<DutyRows duties={other.duties} />} />;
+  return <ApplicantResume title={post.title} pazy={match} match={other} rows={<DutyRows duties={other.duties} full />} />;
 }

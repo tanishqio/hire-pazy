@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { SendVote } from "@/components/company-list";
 import { JobResume } from "@/components/job-resume";
 import { MessageBox } from "@/components/message-box";
-import { ResumePage } from "@/components/resume-page";
 import { ResumeView } from "@/components/resume-view";
 import { companies, company } from "@/lib/company-data";
 import { resumeForLead } from "@/lib/leads";
@@ -64,7 +63,9 @@ export default async function CompanyPage({ params }: { params: Promise<{ id: st
         {real && lead.source !== "sample" && <SendVote id={lead.id} company={lead.company} send={votes.get(lead.id)} />}
       </div>
       {resume.best === "pazy" && <MessageBox message={firstMessage(resume)} />}
-      <ResumeView colour={<JobResume resume={resume} />} plain={<ResumePage resume={resume} />} />
+      <ResumeView>
+        <JobResume resume={resume} />
+      </ResumeView>
     </main>
   );
 }
