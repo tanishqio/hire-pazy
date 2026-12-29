@@ -43,7 +43,7 @@ npm run dev        # http://localhost:3000
 
 | Page | What is there |
 |---|---|
-| `/` | Paste a job post, get a resume. Switch between colour and plain, save as PDF |
+| `/` | Paste a job post, get a resume, save it as PDF |
 | `/pazy` | Pazy's general resume, one A4 page |
 | `/companies` | The engine with its live button, then every company, best match first, with the reasons |
 | `/companies/...` | Pazy's resume for that company, and a first message to go with it |

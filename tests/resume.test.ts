@@ -37,8 +37,7 @@ describe("choosing the best match", () => {
     const resume = resumeFromText(INTERN_POST);
     expect(resume?.best).toBe("tanishq");
     expect(resume?.match.counts.yes).toBe(0);
-    // The interviews and the AI agents part have no public link, so both must stay "partly".
-    expect(resume?.other?.counts).toEqual({ yes: 3, partly: 2, no: 0 });
+    expect(resume?.other?.counts).toEqual({ yes: 5, partly: 0, no: 0 });
   });
 
   it("suggests nobody for a job that fits neither", () => {

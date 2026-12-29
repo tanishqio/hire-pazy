@@ -68,66 +68,20 @@ export const rare: Rare[] = [
   { name: "Amazon ML Summer School 2025", oneIn: 20, detail: "selected by a test", url: "https://drive.google.com/file/d/1QYcpP2PsnzeYQeNbmFp3kNRMkYssN9zX/view" },
 ];
 
-export interface Project {
-  name: string;
-  what: string;
-  big: string;
-  label: string;
-  links: { text: string; url: string }[];
-}
-
-export const projects: Project[] = [
-  {
-    name: "ColdStart",
-    what: "Finds startups that fit your CV, finds the founder's email and helps you write to them.",
-    big: "17 of 17",
-    label: "websites found right, up from 14 of 16",
-    links: [
-      { text: "Live", url: "https://cold-emailing-for-startups.vercel.app" },
-      { text: "Code", url: "https://github.com/tanishqio/cold-emailing-for-startups" },
-    ],
-  },
-  {
-    name: "Shree Anna",
-    what: "A market where millet farmers sell straight to buyers. They can do it by voice.",
-    big: "6 languages",
-    label: "by voice. Won Smart India Hackathon",
-    links: [
-      { text: "Live", url: "https://shreeanna-indol.vercel.app" },
-      { text: "Code", url: "https://github.com/tanishqio/Shree-Anna-Marketplace" },
-    ],
-  },
-  {
-    name: "Kwik",
-    what: "Sorts 112 emergency calls with AI, so real emergencies come first. Team project.",
-    big: "Under 2 s",
-    label: "to sort one call into 5 groups",
-    links: [
-      { text: "Live", url: "https://kwik-relay.vercel.app/" },
-      { text: "Video", url: "https://www.youtube.com/watch?v=Ka1ObWIoYsI" },
-    ],
-  },
-  {
-    name: "Exchange backend",
-    what: "Matches people who buy with people who sell, and keeps every balance right.",
-    big: "Buy + sell",
-    label: "limit and market orders",
-    links: [{ text: "Code", url: "https://github.com/tanishqio/CEX-v1" }],
-  },
-  {
-    name: "Open source",
-    what: "Fixes to the website of preCICE, a tool for scientists.",
-    big: "3 merged",
-    label: "pull requests",
-    links: [{ text: "One of them", url: "https://github.com/precice/precice.github.io/pull/795" }],
-  },
-  {
-    name: "Hire Pazy",
-    what: "This site. It finds companies for Pazy and writes a resume for each one.",
-    big: "4 versions",
-    label: "every step in the commits",
-    links: [{ text: "Code", url: links.thisSite }],
-  },
-];
+/** This site, as the last piece of work. The numbers are in the README and the changelog. */
+export const thisSite = {
+  versions: [
+    { name: "One post, one resume", what: "Paste a job post and Pazy applies." },
+    { name: "Finds companies", what: "A finder, a list and a database." },
+    { name: "Worth opening", what: "Charts, ranking, missing skills." },
+    { name: "Works by itself", what: "A live engine and a first message." },
+  ],
+  changes: [
+    { customer: "Reads every post", label: "job posts read in one run", before: { text: "300", size: 300 }, after: { text: "3,748", size: 3748 } },
+    { customer: "More companies", label: "on the list, each with a resume", before: { text: "68", size: 68 }, after: { text: "126", size: 126 } },
+    { customer: "More right answers", label: "on 140 duties", before: { text: "77%", size: 77 }, after: { text: "83%", size: 83 } },
+    { customer: "Fewer wrong Yes", label: "on the same 140 duties", before: { text: "12", size: 12 }, after: { text: "7", size: 7 } },
+  ] satisfies Change[],
+};
 
 export const skills = ["TypeScript", "Python", "SQL", "Java", "C++", "React", "Next.js", "Node.js", "FastAPI", "PostgreSQL", "Redis", "LLMs", "User interviews"];

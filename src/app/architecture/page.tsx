@@ -24,7 +24,7 @@ const POINTS = [
   { why: "Fewer than 4 duties in the post", points: -25 },
 ];
 const RULES = [
-  { colour: "coral", title: "No proof, no Yes", text: "Every Yes needs a link and the exact words on Pazy's site. A command opens all the links and checks the words are still there." },
+  { colour: "coral", title: "No proof, no Yes", text: "Every Yes for Pazy needs a link and the exact words on its site. A command opens all the links and checks the words are still there." },
   { colour: "mint", title: "Not sure? Say less", text: "When two answers fit, it takes the lower one. A wrong Yes costs more trust than a missed one." },
   { colour: "blue", title: "Fixed rules, no guessing", text: "The answers come from rules, not from an AI. The same post always gets the same resume." },
   { colour: "cream", title: "It never sends anything", text: "It writes the resume and the message. A person reads them and decides." },

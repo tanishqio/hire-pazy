@@ -20,7 +20,7 @@ export interface Proof {
   scan?: boolean;
 }
 
-/** Something a candidate can do. No proof means it cannot be listed as "yes". */
+/** Something a candidate can do. A "yes" needs a proof link, or a person who can be asked about it. */
 export interface Skill {
   id: string;
   area: Area;
@@ -35,6 +35,8 @@ export interface Skill {
   /** A general skill. It drops out when a full skill from one of these areas covers the duty. */
   yieldsTo?: Area[];
   proof?: Proof;
+  /** Only for a person: no public link, but you can ask them. Software always needs a link. */
+  askMe?: boolean;
   match: RegExp[];
 }
 

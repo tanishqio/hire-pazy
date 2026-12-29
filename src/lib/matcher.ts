@@ -14,8 +14,8 @@ export function matchDuty(text: string, candidate: Candidate): Duty {
   const gaps = candidate.gaps.filter((gap) => hits(gap.match, text));
   let skills = candidate.skills.filter((skill) => hits(skill.match, cleaned));
 
-  // The rule of the whole project: no proof link, no "yes".
-  const isFull = (skill: Skill) => skill.level === "yes" && Boolean(skill.proof);
+  // The rule for Pazy: no proof link, no "yes". Only a person can say "ask me" in its place.
+  const isFull = (skill: Skill) => skill.level === "yes" && Boolean(skill.proof || skill.askMe);
   const covered = new Set(skills.filter(isFull).map((skill) => skill.area));
   skills = skills.filter((skill) => !skill.yieldsTo?.some((area) => covered.has(area)));
   if (gaps.length > 0 && skills.every((skill) => skill.minor)) skills = [];

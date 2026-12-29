@@ -140,6 +140,7 @@
 .duty-rows > li > .verdict-partly { color: var(--text); }
 .duty-rows > li > .verdict-no { color: #a9adba; }
 .row-proof { text-align: right; }
+.row-proof a { color: inherit; }
 .sheet .promise { display: flex; gap: 6mm; padding-block: 2.8mm; }
 .promise p { flex: 1; }
 .roomy .duty-rows li { padding: 1.5mm 0; font-size: 8.8pt; }
@@ -181,17 +182,18 @@
 .sheet .my-duties { flex: none; }
 .sheet .my-duties .duty-rows { margin-top: 0; }
 .my-duties .duty-rows li:first-child { border-top: 0; }
-.sheet .my-duties .duty-rows li { padding: 2.4mm 0; font-size: 9.2pt; }
-.sheet .part { padding: 1mm 1mm 0; }
-.projects { display: grid; flex: 1; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
-.sheet .project { display: flex; flex-direction: column; }
-.sheet .project h3 { font-size: 13pt; }
-.sheet .project > p { margin-top: 0.8mm; font-size: 8.8pt; font-weight: 600; line-height: 1.3; }
-.sheet .project .big { margin-top: auto; }
-.sheet .project .big strong { font-size: 20pt; }
-.sheet .project .big > span { margin-top: 0.8mm; font-size: 8.8pt; }
-.sheet .project-links { display: flex; gap: 5mm; font-weight: 800; }
-.sheet .project .project-links { margin-top: 2mm; }
+.sheet .my-duties .duty-rows li { padding: 3mm 0; font-size: 9.6pt; }
+.this-site { display: flex; flex: 1; flex-direction: column; }
+.sheet .shipped { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; margin: 2.4mm 0 3mm; padding: 0; list-style: none; }
+.shipped li { padding: 2.4mm 3mm; border-radius: 2.4mm; color: var(--ink); background: var(--cream); }
+.shipped li:nth-child(2) { background: var(--mint); }
+.shipped li:nth-child(3) { background: var(--coral); }
+.shipped li:nth-child(4) { background: var(--lime); }
+.shipped strong { display: block; font-size: 20pt; font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+.sheet .shipped p { margin-top: 1.2mm; font-size: 8pt; font-weight: 600; line-height: 1.25; }
+.shipped b { display: block; font-size: 9.6pt; letter-spacing: -0.02em; }
+.this-site .change-bars b { font-size: 9.5pt; }
+.this-site .change-bars span:last-child b { font-size: 14pt; }
 .my-skills { display: flex; align-items: center; gap: 5mm; }
 .my-skills h3 { flex: none; }
 .sheet .my-skills ul { display: flex; flex-wrap: wrap; gap: 1.2mm; }
@@ -217,8 +219,7 @@
   .sheets .work-letter { margin-left: 0; }
   .sheets .work-body .changes { grid-template-columns: 1fr 1fr !important; }
   .sheets .rare li { grid-template-columns: 1fr; gap: 1mm; }
-  .sheets .projects { grid-template-columns: 1fr; }
-  .sheets .project .big { margin-top: 3mm; }
+  .sheets .shipped { grid-template-columns: 1fr 1fr; }
   .sheets .duty-rows li { grid-template-columns: 15mm 1fr; gap: 1mm 3mm; }
   .sheets .duty-rows li > :nth-child(n + 3) { grid-column: 2; text-align: left; }
 }
