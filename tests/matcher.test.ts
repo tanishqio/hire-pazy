@@ -23,6 +23,7 @@ describe("matching Pazy with a duty", () => {
   it.each([
     "Prepare bank reconciliation statements",
     "Issue sales invoices to customers",
+    "Prepare invoices and send them",
     "Process monthly payroll",
     "Pass journal vouchers",
     "File GST and TDS returns",
