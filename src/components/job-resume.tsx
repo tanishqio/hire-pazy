@@ -1,6 +1,7 @@
 import { links } from "@/lib/applicant-facts";
 import { columns } from "@/lib/areas";
 import { facts, reasons, whiteGoldHours } from "@/lib/pazy-facts";
+import { NO_TITLE } from "@/lib/reader";
 import type { Resume } from "@/lib/resume";
 import { steps, stepsAsked } from "@/lib/steps";
 import type { Duty, Verdict } from "@/lib/types";
@@ -181,5 +182,5 @@ function OtherResume({ resume }: { resume: Resume }) {
       </Sheet>
     );
   }
-  return <ApplicantResume title={post.title} pazy={match} match={other} rows={<DutyRows duties={other.duties} full />} />;
+  return <ApplicantResume title={post.title === NO_TITLE ? "this job" : post.title} pazy={match} match={other} rows={<DutyRows duties={other.duties} full />} />;
 }

@@ -3,6 +3,9 @@ import type { Post } from "./types";
 /** Longest post the app accepts. A normal job post is under 6,000 characters. */
 export const MAX_POST = 15_000;
 
+/** Used when the post does not say the job title. */
+export const NO_TITLE = "Vendor bills role";
+
 const DUTY_HEADING =
   /\b(responsibilit\w*|dut(y|ies)|what you('|’)?ll (do|be doing|own)|what you will do|scope of work|job description|role overview|about the role|day[- ]to[- ]day|key deliverables)\b/i;
 const OTHER_HEADING =
@@ -47,7 +50,8 @@ function toLines(text: string): string[] {
     // "Job Description: Manage payments." keeps its first duty.
     .replace(/^\s*((key |job |main |roles? (and|&) )?(responsibilities|duties|description|job description))\s*:\s+(?=\S)/gim, "$1:\n")
     .split("\n")
-    .flatMap((line) => (line.length > 160 ? line.split(/(?<=[a-z)]\.)\s+(?=[A-Z])/) : [line]))
+    // One bullet is one duty. Only a long paragraph is cut into sentences.
+    .flatMap((line) => (line.length > 200 ? line.split(/(?<=[a-z)]\.)\s+(?=[A-Z])/) : [line]))
     .map((line) => line.replace(BULLET, "").replace(/\s+/g, " ").trim())
     .filter(Boolean);
 }
@@ -91,11 +95,12 @@ export function readPost(text: string, hints: { title?: string; company?: string
   }
 
   const first = lines[0] ?? "";
-  const role = lines.slice(0, 6).join(" \n").match(ROLE)?.[0];
+  // A whole copied page starts with menus, so the job title can be further down.
+  const role = lines.slice(0, 6).join(" \n").match(ROLE)?.[0] ?? lines.find((line) => line.length <= 60 && ROLE.test(line));
   const named = lines.find((line) => /^(job title|role|position|designation)\s*:/i.test(line))?.split(":")[1]?.trim();
   const headline = first.replace(/\s*\b(job (title|description)|(key )?responsibilities)\b.*$/i, "").replace(/^hiring\s*:\s*/i, "");
   return {
-    title: hints.title?.trim() || (headline.length <= 60 && ROLE.test(headline) ? headline : named || role) || "Vendor bills role",
+    title: hints.title?.trim() || (headline.length <= 60 && ROLE.test(headline) ? headline : named || role) || NO_TITLE,
     company: hints.company?.trim() || lines.find((line) => /^company( name)?\s*:/i.test(line))?.split(":")[1]?.trim(),
     city: text.match(CITIES)?.[0],
     tools: TOOLS.filter(([, pattern]) => pattern.test(text)).map(([name]) => name),

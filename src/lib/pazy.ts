@@ -222,7 +222,7 @@ export const pazy: Candidate = {
         url: `${site}/vendor-management`,
         quote: "Pazy automates GSTIN, PAN, and bank account verification instantly.",
       },
-      match: [/\bonboard\w*\b/i, /\b(vendor|supplier)s? (creation|registration|KYC|set[- ]?up|code)\b/i],
+      match: [/\b(vendor|supplier|partner|seller)s?\b.*\bonboard\w*|\bonboard\w*\b.*\b(vendor|supplier|partner|seller)s?\b/i, /\b(vendor|supplier)s? (creation|registration|KYC|set[- ]?up|code)\b/i],
     },
     {
       id: "vendor-records",

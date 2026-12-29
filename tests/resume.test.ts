@@ -40,6 +40,16 @@ describe("choosing the best match", () => {
     expect(resume?.other?.counts).toEqual({ yes: 5, partly: 0, no: 0 });
   });
 
+  it("gives the same answer when the whole page is pasted", () => {
+    const page = `Home\nProfile\nJobs\nMessages\nPazy\nActively Hiring\nIntegrated Business Payments Platform\n${INTERN_POST}`
+      .replace("to go from idea to working code and open your own PRs.", "to go from idea to working code and open your own PRs. Engineers review your work; they don't build it for you.")
+      .replace("how you'll know it worked.", "how you'll know it worked. Judgment matters more than long specs.");
+    const resume = resumeFromText(`${page}\nWhat this role is not\nA project manager or scrum master role.\nWhat else you need\nComfort with data.`);
+    expect(resume?.post.title).toBe("Product Builder Intern at Pazy");
+    expect(resume?.match.counts).toEqual({ yes: 0, partly: 0, no: 5 });
+    expect(resume?.other?.counts).toEqual({ yes: 5, partly: 0, no: 0 });
+  });
+
   it("suggests nobody for a job that fits neither", () => {
     expect(resumeFromText("Responsibilities:\nDrive the delivery van every morning\nCheck tyres and fuel before each trip")?.best).toBe("nobody");
   });

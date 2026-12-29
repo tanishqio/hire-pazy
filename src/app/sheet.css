@@ -192,6 +192,7 @@
 .shipped strong { display: block; font-size: 20pt; font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
 .sheet .shipped p { margin-top: 1.2mm; font-size: 8pt; font-weight: 600; line-height: 1.25; }
 .shipped b { display: block; font-size: 9.6pt; letter-spacing: -0.02em; }
+.this-site .change-bars { min-height: 15mm; }
 .this-site .change-bars b { font-size: 9.5pt; }
 .this-site .change-bars span:last-child b { font-size: 14pt; }
 .my-skills { display: flex; align-items: center; gap: 5mm; }
