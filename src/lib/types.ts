@@ -16,6 +16,8 @@ export interface Proof {
   url: string;
   /** Exact words on that page. `npm run check:proof` confirms they are still there. */
   quote: string;
+  /** The page is a scanned letter, so a program cannot read the words. Check it by eye. */
+  scan?: boolean;
 }
 
 /** Something a candidate can do. No proof means it cannot be listed as "yes". */
