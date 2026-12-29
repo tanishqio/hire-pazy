@@ -10,6 +10,7 @@ export function SiteHeader() {
         <Link href="/pazy">Resume</Link>
         <Link href="/companies">Companies</Link>
         <Link href="/missing">Missing skills</Link>
+        <Link href="/architecture">Architecture</Link>
       </nav>
     </header>
   );
