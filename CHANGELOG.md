@@ -1,5 +1,12 @@
 # Changelog
 
+## Version 4.1 (v4.1.0), 29 Dec 2026
+
+- One look for every resume. The plain page and its switch are gone, "Save as PDF" stays
+- The ending is about this site only: four versions, and what changed in numbers
+- The ending answers all five duties of the intern post. Internship work has no public page, so there it says "ask me"
+- Every Yes for Pazy still needs a proof link, and a test checks it
+
 ## Version 4 (v4.0.0), 29 Dec 2026
 
 It finds customers by itself, and shows how.
