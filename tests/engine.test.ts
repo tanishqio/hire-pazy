@@ -46,6 +46,16 @@ describe("the engine", () => {
     expect(await lastRun(db)).toMatchObject({ startedBy: "command", read: 150, good: 2, added: 2, dropped: { "agency or outsourcing firm": 148 } });
   });
 
+  it("goes on when a page in the middle is one post short", async () => {
+    const jobs = Array.from({ length: 250 }, () => post("Genpact"));
+    const short: typeof fetch = async (address) => {
+      const offset = Number(new URL(String(address)).searchParams.get("offset"));
+      return Response.json({ data: jobs.slice(offset, offset + (offset === 100 ? 99 : 100)), meta: { total: jobs.length } });
+    };
+    const news = await run({ fetcher: short, dry: true });
+    expect(news.at(-1)).toMatchObject({ step: "done", run: { read: 249 } });
+  });
+
   it("adds only what is new the second time", async () => {
     await run({ fetcher: search([post("Alpha"), post("Gamma")]), startedBy: "daily" });
     expect(await lastRun(db)).toMatchObject({ startedBy: "daily", good: 2, added: 1 });

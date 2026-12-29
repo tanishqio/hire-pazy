@@ -55,7 +55,7 @@ export interface Options {
 export async function* findCompanies(db: Db, { days, startedBy, dry = false, fetcher = fetch, pause = PAUSE }: Options): AsyncGenerator<News> {
   const jobs: Job[] = [];
   let read = 0;
-  while (read < MAX_POSTS) {
+  for (let offset = 0; offset < MAX_POSTS; offset += PAGE) {
     const params = new URLSearchParams({
       q: "accounts payable",
       skills: "accounts-payable",
@@ -64,7 +64,7 @@ export async function* findCompanies(db: Db, { days, startedBy, dry = false, fet
       open_within_days: String(days),
       description_format: "text",
       limit: String(PAGE),
-      offset: String(read),
+      offset: String(offset),
     });
     const reply = await fetcher(`${SEARCH}?${params}`, {
       headers: { "User-Agent": `tanishqio/hire-pazy/${pkg.version} (+https://github.com/tanishqio/hire-pazy)` },
@@ -81,7 +81,8 @@ export async function* findCompanies(db: Db, { days, startedBy, dry = false, fet
     }
     read += data.length;
     yield { step: "reading", read, total: Math.max(meta.total, read) };
-    if (data.length < PAGE) break;
+    // A page in the middle can be one post short, so only the total says where the end is.
+    if (data.length === 0 || offset + PAGE >= meta.total) break;
     await new Promise((done) => setTimeout(done, pause));
   }
 
