@@ -47,11 +47,11 @@ export default async function ArchitecturePage() {
   const duties = leads.reduce((sum, lead) => sum + resumeForLead(lead).match.duties.length, 0);
   const path = [
     { name: "Find", text: "Reads every open job post for this work in India", value: biggest && number.format(biggest.read), unit: "job posts in one run", file: "src/lib/engine.ts" },
-    { name: "Clean", text: "Drops agencies, foreign firms, customers and rivals", value: biggest && number.format(biggest.good), unit: "good companies left", file: "src/lib/finder.ts" },
+    { name: "Clean", text: "Drops agencies, foreign firms, customers and rivals", value: biggest && number.format(biggest.good), unit: "good companies", file: "src/lib/finder.ts" },
     { name: "Read", text: "Finds the duties inside each post", value: number.format(duties), unit: "duties found", file: "src/lib/reader.ts" },
     { name: "Match", text: "Compares each duty with Pazy's skill sheet", value: String(pazy.skills.length), unit: "skills, each with proof", file: "src/lib/matcher.ts" },
     { name: "Rank", text: "Puts the best ones first and says why", value: String(leads.length), unit: "companies in order", file: "src/lib/rank.ts" },
-    { name: "Write", text: "Draws the A4 resume and the first message", value: String(leads.length), unit: "resumes, ready to send", file: "src/components/job-resume.tsx" },
+    { name: "Write", text: "Draws the A4 resume and the first message", value: String(leads.length), unit: "resumes, one each", file: "src/components/job-resume.tsx" },
   ];
   const most = Math.max(...POINTS.map((item) => Math.abs(item.points)));
 

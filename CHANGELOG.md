@@ -1,5 +1,20 @@
 # Changelog
 
+## Version 4 (v4.0.0), 29 Dec 2026
+
+It finds customers by itself, and shows how.
+
+- A live engine on the companies page. Press "Find new companies" and watch it read, clean and add companies. It also runs every morning
+- It reads every matching job post. Before, it stopped after the first 300
+- Stricter cleaning: rivals, chartered accountant firms, shared service centres and customer payment jobs are dropped
+- A first message for each company, with two lines in the company's own words and a copy button. The site never sends anything
+- "See resume" on every row, "Next resume" on every company, search and filters
+- "Good lead" and "Bad lead" are now one question: "Would you send it?"
+- An architecture page, with the real matcher running on any line you type
+- The ending is now two pages: both internships with before and after charts, how rare each award is, and six projects
+- "Prepare invoices" no longer counts as vendor bill work
+- Emails and phone numbers are removed from every post before it is saved
+
 ## Version 3.2 (v3.2.0), 29 Dec 2026
 
 A resume that shows more and says less.
