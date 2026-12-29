@@ -1,5 +1,11 @@
 # Changelog
 
+## Version 4.1.1 (v4.1.1), 29 Dec 2026
+
+- Pasting Pazy's whole intern post now gives the same answer as the short copy: 0 of 5 for Pazy
+- One long bullet stays one duty. Only a paragraph over 200 letters is cut into sentences
+- "Onboarding" counts only when the line is about vendors
+
 ## Version 4.1 (v4.1.0), 29 Dec 2026
 
 - One look for every resume. The plain page and its switch are gone, "Save as PDF" stays
